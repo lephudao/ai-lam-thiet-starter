@@ -1,0 +1,268 @@
+{
+  "title": "Video 30 giây đầu tiên làm bằng code",
+  "brand": "KÊNH CỦA BẠN",
+  "shots": [
+    {
+      "id": "s01_mo_dau",
+      "text": "Đây là video ba mươi giây đầu tiên của bạn, dựng hoàn toàn bằng code, không cần phần mềm dựng.",
+      "beats": [
+        {
+          "type": "kinetic",
+          "size": "xl",
+          "lines": [
+            "Video [[30 giây]]",
+            "đầu tiên của bạn"
+          ],
+          "host": {
+            "pos": "right",
+            "face": "happy",
+            "arm": "point"
+          }
+        },
+        {
+          "at": "dựng hoàn toàn bằng code",
+          "type": "chat",
+          "tr": "slide",
+          "prompt": "Dựng giùm mình video 30 giây giới thiệu kênh.",
+          "reply": "Đã viết episode.json ✓ — chạy [[1 lệnh]] là ra MP4.",
+          "host": {
+            "pos": "corner",
+            "face": "wink"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02_do_giong",
+      "text": "Mỗi câu thoại được đọc trước, đo độ dài thật, rồi mới chia thành từng nhịp hình.",
+      "beats": [
+        {
+          "type": "terminal",
+          "lines": [
+            {
+              "k": "cmd",
+              "t": "python build_episode.py"
+            },
+            {
+              "k": "out",
+              "t": "Đọc giọng, đo độ dài từng câu…"
+            },
+            {
+              "k": "ok",
+              "t": "Cảnh cắt đúng chỗ ngưng của giọng"
+            }
+          ],
+          "host": {
+            "pos": "corner",
+            "face": "neutral"
+          }
+        },
+        {
+          "at": "rồi mới chia",
+          "type": "timeline",
+          "title": "Timeline · khóa theo giây thật",
+          "tracks": [
+            {
+              "label": "Giọng",
+              "color": "#1F9E6E",
+              "clips": [
+                [
+                  0,
+                  30,
+                  "câu 1"
+                ],
+                [
+                  31,
+                  26,
+                  "câu 2"
+                ],
+                [
+                  58,
+                  41,
+                  "câu 3"
+                ]
+              ]
+            },
+            {
+              "label": "Hình",
+              "color": "#2D5BFF",
+              "clips": [
+                [
+                  0,
+                  15,
+                  "nhịp 1"
+                ],
+                [
+                  16,
+                  14,
+                  "nhịp 2"
+                ],
+                [
+                  31,
+                  26,
+                  "nhịp 3"
+                ],
+                [
+                  58,
+                  41,
+                  "nhịp 4"
+                ]
+              ]
+            }
+          ],
+          "marks": [
+            {
+              "at": 30.5,
+              "text": "cắt đúng chỗ ngưng ✓",
+              "t": 0.4
+            }
+          ],
+          "host": {
+            "pos": "corner",
+            "face": "happy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03_sua_mot_dong",
+      "text": "Muốn sửa chữ nào, bạn chỉ đổi đúng một dòng trong episode.json, rồi xem trước ngay trên trình duyệt.",
+      "beats": [
+        {
+          "type": "code_edit",
+          "file": "episode.json",
+          "lines": [
+            "{",
+            "  \"type\": \"kinetic\",",
+            "  \"lines\": [\"Xin chào\"]",
+            "}"
+          ],
+          "edit": {
+            "line": 2,
+            "old": "\"Xin chào\"",
+            "new": "\"Chào cả nhà!\"",
+            "at": 0.2
+          },
+          "preview": {
+            "from": "Xin chào",
+            "to": "[[Chào cả nhà!]]"
+          },
+          "host": {
+            "pos": "corner",
+            "face": "thinking"
+          }
+        },
+        {
+          "at": "rồi xem trước",
+          "type": "browser",
+          "tr": "zoom",
+          "url": "localhost:3002/index.html",
+          "mini_title": "Chào cả nhà!",
+          "badge": "ĐANG CHẠY BẰNG HTML",
+          "host": {
+            "pos": "corner",
+            "face": "wink",
+            "arm": "point"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04_bon_buoc",
+      "text": "Cả quy trình chỉ có bốn bước: viết kịch bản, đọc giọng, dựng cảnh bằng HTML, rồi xuất video đúng một lần duy nhất.",
+      "beats": [
+        {
+          "type": "flow",
+          "tr": "slide",
+          "title": "Cả quy trình chỉ 4 bước",
+          "nodes": [
+            {
+              "icon": "file",
+              "label": "Kịch bản",
+              "sub": "episode.json"
+            },
+            {
+              "icon": "mic",
+              "label": "Giọng đọc",
+              "sub": "đo từng câu"
+            },
+            {
+              "icon": "code",
+              "label": "HTML",
+              "sub": "cảnh + chuyển động",
+              "hot": true
+            },
+            {
+              "icon": "film",
+              "label": "MP4",
+              "sub": "xuất 1 lần"
+            }
+          ]
+        },
+        {
+          "at": "rồi xuất video",
+          "type": "big_number",
+          "icon": "film",
+          "tone": "good",
+          "label": "SỐ LẦN RENDER",
+          "steps": [
+            "1 lần"
+          ],
+          "sub": "sửa thoải mái trên trình duyệt trước",
+          "host": {
+            "pos": "left",
+            "face": "wink",
+            "arm": "point"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05_toi_luot_ban",
+      "text": "Giờ tới lượt bạn: thay chữ, thay giọng, đổi tên kênh, rồi đăng video đầu tiên nha!",
+      "beats": [
+        {
+          "type": "checklist",
+          "tone": "good",
+          "title": "Tới lượt bạn",
+          "items": [
+            {
+              "t": "Thay chữ trong episode.json",
+              "ok": true
+            },
+            {
+              "t": "Đổi giọng trong voice.yaml",
+              "ok": true
+            },
+            {
+              "t": "Đổi tên kênh ở dòng brand",
+              "ok": true
+            }
+          ],
+          "host": {
+            "pos": "right",
+            "face": "happy",
+            "arm": "point"
+          }
+        },
+        {
+          "at": "rồi đăng",
+          "type": "kinetic",
+          "tr": "wipe",
+          "bg": "yellow",
+          "align": "center",
+          "size": "xl",
+          "lines": [
+            "Đăng video đầu tiên!"
+          ],
+          "host": {
+            "pos": "center",
+            "face": "happy",
+            "arm": "point",
+            "bubble": "Làm thử ngay nha!"
+          }
+        }
+      ]
+    }
+  ]
+}

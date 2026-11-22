@@ -1,0 +1,16 @@
+# Giọng đọc miễn phí của Microsoft Edge (không cần API key).
+# Giọng nữ: vi-VN-HoaiMyNeural · tốc độ: "+0%" chậm hơn, "+10%" nhanh hơn
+tts:
+  voice: vi-VN-NamMinhNeural
+  rate: "+6%"
+
+# Từ tiếng Anh máy hay đọc trẹo → viết lại theo cách đọc. Thêm từ mới khi nghe thấy sai.
+pronunciation_dictionary:
+  Claude: "Clốt"
+  JSON: "Giây-sơn"
+  episode.json: "e-pi-sốt chấm giây-sơn"
+  HTML: "Hát-tê-em-eo"
+  MP4: "Mờ-pê-bốn"
+  HyperFrames: "Hai-pơ-phêm"
+  preview: "pờ-ri-viu"
+  code: "cốt"
