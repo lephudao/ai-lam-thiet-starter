@@ -34,7 +34,7 @@
     },
     {
       "id": "s02_do_giong",
-      "text": "Mỗi câu thoại được đọc trước, đo độ dài thật, rồi mới chia thành từng nhịp hình.",
+      "text": "Mỗi câu thoại được đọc trước, đo độ dài thiệt, rồi mới chia thành từng nhịp hình.",
       "beats": [
         {
           "type": "terminal",
@@ -60,7 +60,7 @@
         {
           "at": "rồi mới chia",
           "type": "timeline",
-          "title": "Timeline · khóa theo giây thật",
+          "title": "Timeline · khóa theo giây thiệt",
           "tracks": [
             {
               "label": "Giọng",

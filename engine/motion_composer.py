@@ -13,11 +13,12 @@ from typing import Any
 
 from host_rig import build_lip_sync_rig_svg
 from motion_kit import esc, rich
+from motion_scenes_footage import FOOTAGE_CSS, FOOTAGE_SCENES
 from motion_scenes_graphic import GRAPHIC_SCENES
 from motion_scenes_screen import SCREEN_SCENES
 from motion_styles import motion_css
 
-SCENES = {**SCREEN_SCENES, **GRAPHIC_SCENES}
+SCENES = {**SCREEN_SCENES, **GRAPHIC_SCENES, **FOOTAGE_SCENES}
 ALL_MOUTHS = ("v0", "v1", "v2")
 SCREEN_TYPES = set(SCREEN_SCENES)
 DEFAULT_HOST_POS = {
@@ -82,7 +83,7 @@ def plan_beats(shots: list[dict]) -> list[dict]:
                     "arm": shot.get("pose", "idle")}
             host.update(b.get("host", {}))
             beat["host"] = host
-            beat.setdefault("bg", shot.get("bg", "ink" if b["type"] in ("terminal", "code_edit") else "navy"))
+            beat.setdefault("bg", shot.get("bg", "ink" if b["type"] in ("terminal", "code_edit", "screenrec") else "navy"))
             beat.setdefault("tr", "cut")
             beat["progress"] = b.get("progress", shot.get("progress"))
             beats.append(beat)
@@ -165,7 +166,7 @@ def build_motion_html(shots: list[dict], width: int, height: int, title: str = "
             k = min(1.0, sw / w, sh / hh)
             return f"width:{w:.0f}px;height:{hh:.0f}px;transform:scale({k:.3f})"
 
-        ctx = {"t0": beat["t0"], "dur": beat["dur"], "fit": fit, "events": events, "mini_host": mini_host}
+        ctx = {"t0": beat["t0"], "dur": beat["dur"], "fit": fit, "events": events, "mini_host": mini_host, "stage": (sw, sh)}
         body, scene_js = SCENES[beat["type"]](bid, beat, ctx)
         bubble = ""
         if h.get("bubble") and lay[h["pos"]]["bubble"]:
@@ -234,11 +235,12 @@ def build_motion_html(shots: list[dict], width: int, height: int, title: str = "
   <meta charset="utf-8" />
   <title>{esc(title)}</title>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <style>{motion_css(width, height)}</style>
+  <style>{motion_css(width, height)}{FOOTAGE_CSS}</style>
 </head>
 <body>
   <div id="root" data-composition-id="main" data-start="0" data-duration="{total:.3f}" data-width="{width}" data-height="{height}">
-    <div id="main-stage" class="clip" data-start="0" data-duration="{total:.3f}" data-track-index="0">
+    <!-- untimed on purpose: timed <video> clips (screenrec) must not sit inside a timed wrapper -->
+    <div id="main-stage">
       {"".join(scenes)}
       <div id="thiet" data-layout-ignore style="left:{box0['left']}px;top:{box0['top']}px;width:{box0['w']}px;height:{box0['h']}px;{'' if lay[first['pos']]['host'] else 'display:none'}">
         <div id="thiet-flip"><div id="thiet-bob">{build_lip_sync_rig_svg(initial_expr=first['face'], initial_pose=first['arm'])}</div></div></div>

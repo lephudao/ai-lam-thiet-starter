@@ -29,7 +29,8 @@ def _base_css(width: int, height: int) -> str:
     * {{ box-sizing: border-box; margin: 0; padding: 0; }}
     html, body {{ width: {width}px; height: {height}px; overflow: hidden; background: {NAVY}; color: {WHITE};
       font-family: 'BeVietnamPro', -apple-system, sans-serif; font-weight: 800; }}
-    #root, #main-stage {{ position: relative; width: {width}px; height: {height}px; overflow: hidden; }}
+    #root {{ position: relative; width: {width}px; height: {height}px; overflow: hidden; }}
+    #main-stage {{ position: absolute; inset: 0; overflow: hidden; }}
 
     /* ---------- scenes & section backgrounds ---------- */
     .scene {{ position: absolute; inset: 0; display: none; overflow: hidden; transform-origin: 50% 50%; }}
