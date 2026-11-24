@@ -46,6 +46,9 @@ FOOTAGE_CSS = f"""
       font-size: 30px; font-weight: 900; padding: 6px 16px; border-radius: 10px; }}
     .rec-mark {{ position: absolute; z-index: 2; border: 6px solid {YELLOW}; border-radius: 14px; opacity: 0;
       box-shadow: 0 0 0 4000px rgba(5,6,13,.38), 0 0 22px {YELLOW}; }}
+    .rec-mark.line > span {{ top: 50%; transform: translateY(-50%); left: var(--lx, 30%); }}
+    .rec-mark.line {{ border: 0; border-left: 10px solid {YELLOW}; border-radius: 0; background: rgba(255,200,61,.24);
+      box-shadow: none; left: 0 !important; width: 100% !important; }}
     .rec-mark > span {{ position: absolute; left: -6px; top: calc(100% + 10px); white-space: nowrap; background: {YELLOW};
       color: {NAVY}; font-size: 30px; font-weight: 900; padding: 6px 16px; border-radius: 10px; }}
 """
@@ -73,7 +76,8 @@ def _filter_graph(beat: dict, w: int, h: int) -> tuple[str, float]:
     chain, last = [], "0:v"
     for i, frac in enumerate(beat.get("redact", [])):
         x, y, bw, bh = _box(frac, w, h)
-        chain.append(f"[{last}]split[m{i}][c{i}];[c{i}]crop={bw}:{bh}:{x}:{y},boxblur=24:3[b{i}];[m{i}][b{i}]overlay={x}:{y}[r{i}]")
+        r = max(1, min(24, bw // 4 - 1, bh // 4 - 1))  # boxblur: chroma radius must stay <= quarter of the box side
+        chain.append(f"[{last}]split[m{i}][c{i}];[c{i}]crop={bw}:{bh}:{x}:{y},boxblur={r}:3[b{i}];[m{i}][b{i}]overlay={x}:{y}[r{i}]")
         last = f"r{i}"
     cw, ch = w, h
     if beat.get("crop"):
@@ -85,43 +89,59 @@ def _filter_graph(beat: dict, w: int, h: int) -> tuple[str, float]:
 
 
 def prepare_screen_recordings(shots: list[dict], comp_dir: Path, media_root: Path) -> int:
-    """Cut/redact/crop every screenrec beat into comp_dir/assets/rec and annotate the beat in place.
+    """Cut/redact/crop the media of every screenrec / film / compare beat into comp_dir/assets/rec, in place.
 
     Beats get `_clip` (path served by HyperFrames) and `_aspect`. Results are cached in
     media_root/_rec_cache keyed by source file identity + trim/crop/redact, so re-builds are instant.
     """
-    cache = media_root / "_rec_cache"
     (comp_dir / REC_DIR).mkdir(parents=True, exist_ok=True)
     n = 0
     for shot in shots:
         for beat in shot.get("beats", []):
-            if beat.get("type") != "screenrec":
-                continue
-            src = (media_root / beat["src"]).resolve()
-            if not src.exists():
-                raise FileNotFoundError(f"{shot['id']}: screen recording not found: {src}")
-            t_from, t_to = float(beat["from"]), float(beat["to"])
-            if t_to <= t_from:
-                raise ValueError(f"{shot['id']}: screenrec needs to > from ({t_from} → {t_to})")
-            st = src.stat()
-            spec = [str(src), st.st_size, int(st.st_mtime), t_from, t_to, beat.get("crop"), beat.get("redact")]
-            key = hashlib.sha1(json.dumps(spec).encode()).hexdigest()[:16]
-            clip = cache / f"{key}.mp4"
-            w, h = _probe_size(src)
-            graph, aspect = _filter_graph(beat, w, h)
-            if not clip.exists():
-                cache.mkdir(parents=True, exist_ok=True)
-                print(f"  quay màn hình: {shot['id']} {src.name} [{t_from:.1f}s → {t_to:.1f}s]")
-                subprocess.run(
-                    ["ffmpeg", "-v", "error", "-y", "-ss", f"{t_from:.3f}", "-t", f"{t_to - t_from:.3f}", "-i", str(src),
-                     "-filter_complex", graph, "-map", "[out]", "-an", "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
-                     "-crf", "18", "-g", "15", "-movflags", "+faststart", str(clip)],
-                    check=True,
-                )
-            shutil.copy(clip, comp_dir / REC_DIR / clip.name)
-            beat["_clip"], beat["_aspect"] = f"{REC_DIR}/{clip.name}", aspect
-            n += 1
+            specs = {"screenrec": [beat], "film": [beat], "compare": [beat.get("a", {}), beat.get("b", {})]}.get(beat.get("type"), [])
+            for spec in specs:
+                if spec.get("src"):
+                    _prepare_one(spec, shot["id"], comp_dir, media_root)
+                    n += 1
     return n
+
+
+IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp"}
+
+
+def _prepare_one(beat: dict, shot_id: str, comp_dir: Path, media_root: Path) -> None:
+    """One source file → comp_dir/assets/rec; sets `_clip` (+ `_aspect`) on the spec, or `_img` for stills."""
+    cache = media_root / "_rec_cache"
+    src = (media_root / beat["src"]).resolve()
+    if src.suffix.lower() in IMAGE_EXT:
+        dst = comp_dir / REC_DIR / f"img-{hashlib.sha1(str(src).encode()).hexdigest()[:10]}{src.suffix.lower()}"
+        shutil.copy(src, dst)
+        beat["_img"] = f"{REC_DIR}/{dst.name}"
+        return
+    if not src.exists():
+        raise FileNotFoundError(f"{shot_id}: media not found: {src}")
+    t_from, t_to = float(beat["from"]), float(beat["to"])
+    if t_to <= t_from:
+        raise ValueError(f"{shot_id}: media needs to > from ({t_from} → {t_to})")
+    st = src.stat()
+    spec = [str(src), st.st_size, int(st.st_mtime), t_from, t_to, beat.get("crop"), beat.get("redact")]
+    key = hashlib.sha1(json.dumps(spec).encode()).hexdigest()[:16]
+    clip = cache / f"{key}.mp4"
+    w, h = _probe_size(src)
+    graph, aspect = _filter_graph(beat, w, h)
+    if not clip.exists():
+        cache.mkdir(parents=True, exist_ok=True)
+        print(f"  media: {shot_id} {src.name} [{t_from:.1f}s → {t_to:.1f}s]")
+        tmp = clip.with_suffix(".part.mp4")  # never leave a half-written clip under the cache key
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-ss", f"{t_from:.3f}", "-t", f"{t_to - t_from:.3f}", "-i", str(src),
+             "-filter_complex", graph, "-map", "[out]", "-an", "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
+             "-crf", "18", "-g", "15", "-movflags", "+faststart", str(tmp)],
+            check=True,
+        )
+        tmp.replace(clip)
+    shutil.copy(clip, comp_dir / REC_DIR / clip.name)
+    beat["_clip"], beat["_aspect"] = f"{REC_DIR}/{clip.name}", aspect
 
 
 # ---------------------------------------------------------------- scene builder
@@ -144,7 +164,9 @@ def screenrec(bid: str, b: dict, ctx: dict) -> tuple[str, str]:
     for i, m in enumerate(b.get("marks", [])):
         plain = re.sub(r"\[\[|\]\]|\{\{|\}\}", "", m.get("text", ""))  # yellow pill: highlight markers would vanish
         label = f"<span>{esc(plain)}</span>" if plain else ""
-        marks += (f'<div id="{bid}-m{i}" class="rec-mark" style="left:{m["x"] * 100:.2f}%;top:{m["y"] * 100:.2f}%;'
+        cls = "rec-mark line" if m.get("style") == "line" else "rec-mark"
+        lx = f'--lx:{float(m.get("lx", 0.3)) * 100:.0f}%;' if m.get("style") == "line" else ""  # label spot inside the bar
+        marks += (f'<div id="{bid}-m{i}" class="{cls}" style="{lx}left:{m["x"] * 100:.2f}%;top:{m["y"] * 100:.2f}%;'
                   f'width:{m["w"] * 100:.2f}%;height:{m["h"] * 100:.2f}%">{label}</div>')
     body = f"""
     <div class="win rec-win" style="width:{win_w}px">
@@ -155,7 +177,7 @@ def screenrec(bid: str, b: dict, ctx: dict) -> tuple[str, str]:
             data-start="{v_start:.3f}" data-duration="{v_dur:.3f}" data-playback-rate="{rate:.4f}" data-track-index="1"></video>
           {marks}
         </div>
-        <div class="rec-badge"><b>●</b> {esc(b.get('badge', 'MÀN HÌNH THẬT'))}</div>{speed}
+        <div class="rec-badge"><b>●</b> {esc(b.get('badge', 'MÀN HÌNH THIỆT'))}</div>{speed}
       </div>
     </div>"""
 

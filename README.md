@@ -1,86 +1,65 @@
-# Bộ khung làm video bằng code: AI Làm Thiệt Starter
+# AI Làm Thiệt · Bộ code đi kèm các tập video
 
-Bộ khung đi kèm tập "Làm video bằng code, sửa không cần render nháp" của kênh **AI Làm Thiệt**.
-Chạy một lệnh là ra một video 30 giây: có giọng đọc tiếng Việt, phụ đề, nhân vật nhép miệng, chuyển cảnh và hiệu ứng âm thanh. Không cần phần mềm dựng, không cần API key.
+Code thiệt mà kênh **AI Làm Thiệt** dùng trong video, chia theo từng tập. Tải về, chạy một lệnh là ra video.
+**Không biết code vẫn làm được**: bạn nhờ Claude Code chạy giùm (hướng dẫn ở dưới).
 
-## Cần cài trước (một lần)
+## Bạn xem tập nào? Vào đúng thư mục đó
 
-| Công cụ | Kiểm tra bằng lệnh | Tải ở đâu |
-|---|---|---|
-| Python 3.10 trở lên | `python3 --version` | python.org |
-| Node.js 18 trở lên | `node --version` | nodejs.org |
-| FFmpeg | `ffmpeg -version` | ffmpeg.org (máy Mac: `brew install ffmpeg`) |
-| Google Chrome | | google.com/chrome |
+| Tập | Video | Thư mục | Làm ra cái gì | Độ khó |
+|---|---|---|---|---|
+| **Tập 1** | Làm video bằng code, sửa không cần render nháp | [`tap-01-video-bang-code/`](tap-01-video-bang-code/) | Video 30 giây: giọng đọc tiếng Việt, phụ đề, nhân vật robot nhép miệng | ★☆☆ dễ |
+| **Tập 2** | Làm hoạt hình bằng Claude: đo 15 phim triệu view rồi dựng | [`tap-02-lam-hoat-hinh/`](tap-02-lam-hoat-hinh/) | Phim hoạt hình không lời 88 giây ("30 Ngày Không Lướt") + bộ đo phim | ★★☆ vừa |
 
-## Chạy thử (khoảng 3 phút)
+Mỗi thư mục có file **README.md** riêng, hướng dẫn từng bước cho đúng tập đó.
+Thư mục `engine/` là phần máy dùng chung cho mọi tập: **không cần đụng tới**.
 
-```bash
-cd ai-lam-thiet-starter
-python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-python build_episode.py
+## Lần đầu? Làm theo đúng thứ tự này
+
+1. **Cài công cụ (một lần, khoảng 15 phút):** xem [HUONG-DAN-CAI-DAT.md](HUONG-DAN-CAI-DAT.md). Mỗi bước có lệnh kiểm tra đã cài đúng chưa, có cả cách nhờ Claude Code cài giùm.
+2. **Tải bộ code về máy:** bấm nút xanh **Code → Download ZIP** ở đầu trang này, giải nén ra một thư mục (ví dụ `Documents/ai-lam-thiet-starter`).
+   Ai quen git thì: `git clone https://github.com/lephudao/ai-lam-thiet-starter.git`
+3. **Mở thư mục tập bạn muốn làm** và đọc README trong đó.
+
+## Không biết code? Nhờ Claude Code làm giùm
+
+Claude Code là trợ lý AI chạy trong cửa sổ dòng lệnh (terminal) hoặc trong VS Code. Nó đọc được code trong thư mục, tự chạy lệnh, tự sửa lỗi; bạn chỉ cần nói bằng tiếng Việt.
+
+1. Cài Claude Code: xem mục 5 trong [HUONG-DAN-CAI-DAT.md](HUONG-DAN-CAI-DAT.md).
+2. Mở terminal **ngay trong thư mục bộ code** (thư mục có file README.md này), gõ `claude` rồi Enter.
+3. Dán **một** câu dưới đây (chọn đúng tập), Enter, rồi trả lời Claude khi nó hỏi:
+
+**Tập 1:**
+```
+Đọc README.md và tap-01-video-bang-code/README.md. Kiểm tra máy mình đã cài đủ Python, Node.js, FFmpeg, Chrome chưa; thiếu cái nào thì hướng dẫn mình cài. Rồi tạo môi trường .venv, cài thư viện và chạy tập 1 cho ra video. Gặp lỗi thì tự sửa và giải thích ngắn cho mình hiểu.
 ```
 
-Video nằm ở `out/video.mp4`, phụ đề ở `out/video.srt` (tải lên YouTube làm phụ đề CC).
-Lần chạy đầu sẽ hơi lâu vì `npx` phải tải HyperFrames về; từ lần sau thì nhanh hơn.
-
-## Sửa video mà không phải render nháp
-
-```bash
-python build_episode.py --preview
+**Tập 2:**
+```
+Đọc README.md và tap-02-lam-hoat-hinh/README.md. Kiểm tra máy đã cài đủ công cụ chưa, thiếu thì hướng dẫn mình cài. Rồi chạy bước "xem ảnh từng cảnh" của phim mẫu, sau đó xuất phim ra MP4. Gặp lỗi thì tự sửa và giải thích ngắn cho mình hiểu.
 ```
 
-Lệnh này mở video dưới dạng trang web trong trình duyệt. Muốn sửa gì thì sửa `episode.json`, lưu lại, chạy lại lệnh rồi tải lại trang để xem kết quả.
-Khi đã ưng ý mới chạy `python build_episode.py` để xuất MP4, và chỉ cần xuất một lần.
+Muốn đổi nội dung thì cứ nói, ví dụ: *"Đổi phim tập 2 thành chuyện bỏ uống trà sữa 30 ngày, giữ nguyên nhịp cắt"* hoặc *"Đổi áo nhân vật sang màu xanh lá"*. Claude sẽ sửa file và dựng lại cho bạn xem.
 
-## Có những file gì
+## Cấu trúc thư mục
 
-| File | Dùng để làm gì |
+```
+ai-lam-thiet-starter/
+├── README.md                 ← bạn đang đọc
+├── HUONG-DAN-CAI-DAT.md      ← cài công cụ từ số 0
+├── requirements.txt          ← thư viện Python cần cho cả 2 tập
+├── tap-01-video-bang-code/   ← TẬP 1: video có giọng đọc + nhân vật robot
+├── tap-02-lam-hoat-hinh/     ← TẬP 2: phim hoạt hình không lời + bộ đo phim
+├── engine/                   ← máy dùng chung (không cần sửa)
+└── assets/fonts/             ← font Be Vietnam Pro (giấy phép OFL)
+```
+
+## Gặp lỗi chung
+
+| Lỗi | Cách sửa |
 |---|---|
-| `episode.json` | Kịch bản: mỗi `shot` là một câu thoại (`text`); mỗi câu tách thành vài `beats` (nhịp hình) |
-| `voice.yaml` | Giọng đọc, tốc độ đọc, từ điển phát âm cho từ tiếng Anh |
-| `build_episode.py` | Đọc giọng → đo độ dài từng câu → dựng cảnh HTML → render MP4 |
-| `engine/` | Bộ cảnh dựng sẵn (không cần sửa) |
-| `engine/host_rig.py` | Nhân vật robot; có thể thay bằng nhân vật SVG của bạn, chỉ cần giữ tên các `data-part` |
-| `assets/bgm.mp3` | (Không bắt buộc) đặt nhạc nền không bản quyền vào đây, nhạc sẽ tự được trộn nhỏ dưới giọng |
+| `command not found: python3` / `npx` / `ffmpeg` | Thiếu công cụ: làm lại bước tương ứng trong HUONG-DAN-CAI-DAT.md, rồi **đóng và mở lại** terminal |
+| `No module named ...` | Chưa bật môi trường: chạy `source .venv/bin/activate` (Windows: `.venv\Scripts\activate`) rồi chạy lại |
+| Lần đầu chạy rất lâu | Bình thường: `npx` đang tải HyperFrames (~1 lần duy nhất) |
+| Lỗi khác | Copy nguyên dòng lỗi dán cho Claude Code, hoặc mở mục *Issues* của repo này |
 
-## Cách viết một nhịp hình
-
-```json
-{"at": "cụm từ có trong câu thoại", "type": "kinetic", "lines": ["Chữ [[tô vàng]]", "chữ {{tô đỏ}}"]}
-```
-
-- `at`: nhịp này bắt đầu khi giọng đọc tới cụm từ này (cụm từ phải có trong `text`). Nhịp đầu tiên của mỗi câu thì bỏ trống.
-- `tr`: kiểu chuyển cảnh: `cut` (mặc định), `wipe`, `zoom`, `slide`, `none`.
-- `bg`: màu nền: `navy`, `ink`, `plum`, `cobalt`, `yellow`, `hazard`.
-- `host`: vị trí và biểu cảm nhân vật: `{"pos": "right|left|corner|center|none", "face": "happy|shocked|thinking|wink|skeptical|neutral", "arm": "idle|point|chin", "bubble": "lời thoại"}`.
-
-Các loại cảnh (`type`) có sẵn. File `episode.json` mẫu đã có ví dụ cho từng loại được đánh dấu ✱:
-
-| type | Hình ảnh |
-|---|---|
-| `kinetic` ✱ | Chữ to hiện từng từ |
-| `chat` ✱ | Gõ prompt cho Claude, rồi Claude trả lời |
-| `terminal` ✱ | Gõ lệnh, in kết quả (`cmd`, `out`, `ok`, `err`, `prog`) |
-| `timeline` ✱ | Timeline dựng phim, có các track và nhãn đánh dấu |
-| `code_edit` ✱ | Sửa một dòng code, khung preview bên cạnh đổi theo |
-| `browser` ✱ | Trình duyệt đang chạy chính video của bạn |
-| `checklist` ✱ | Danh sách tick ✓ hoặc gạch ✗ |
-| `chapter` | Thẻ chương: `{"num": "BƯỚC 1", "title": "…"}` |
-| `big_number` | Số khổng lồ đếm chạy: `{"steps": ["0", "50", "100"], "label": "…"}` |
-| `flow` | Sơ đồ các nút nối nhau: `{"nodes": [{"icon": "code", "label": "HTML"}]}` |
-| `kpi` | Bảng 2–3 con số: `{"items": [{"label": "…", "steps": ["0", "28"]}]}` |
-| `export`, `player`, `phone`, `files`, `snapshots`, `retention`, `demo3` | Xem `engine/motion_scenes_*.py` |
-
-## Gặp lỗi?
-
-- `npx: command not found`: cài Node.js.
-- `NoAudioReceived`: dịch vụ giọng đọc miễn phí của Edge thỉnh thoảng từ chối. Cứ chạy lại lệnh; các câu đã đọc xong được lưu ở `.cache/` nên không phải đọc lại.
-- `ffmpeg: not found`: cài FFmpeg rồi mở lại cửa sổ terminal.
-- `anchor phrase not found`: chữ trong `at` không khớp với `text`. Copy y nguyên cụm từ từ câu thoại.
-- Giọng đọc sai từ tiếng Anh: thêm từ đó vào `pronunciation_dictionary` trong `voice.yaml`.
-
-Làm xong video đầu tiên thì khoe ở phần bình luận của tập trên kênh AI Làm Thiệt nha!
-
-Font Be Vietnam Pro dùng giấy phép SIL Open Font License (xem `assets/fonts/OFL.txt`). Thư viện GSAP được tải từ CDN jsDelivr khi chạy.
+Font Be Vietnam Pro dùng giấy phép SIL OFL (xem `assets/fonts/OFL.txt`).

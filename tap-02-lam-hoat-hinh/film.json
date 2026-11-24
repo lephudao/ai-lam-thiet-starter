@@ -1,0 +1,1750 @@
+{
+ "title": "30 NGÀY KHÔNG LƯỚT (phim mẫu)",
+ "bg": "#0B0B10",
+ "music": "nhac/nhac-phim.mp3",
+ "look": {
+  "drift": 0.04,
+  "pool": "#262840",
+  "pool_at": [
+   50,
+   64
+  ],
+  "grain": 0.07
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "dur": 2.4,
+   "camera": {
+    "cx": 0.4,
+    "cy": 0.62,
+    "from": 1.0,
+    "to": 1.06
+   },
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    },
+    {
+     "type": "window",
+     "x": 0.66,
+     "y": 0.2,
+     "night": true
+    },
+    {
+     "type": "bed",
+     "x": 0.3,
+     "y": 0.78
+    },
+    {
+     "type": "glow",
+     "x": 0.37,
+     "y": 0.6,
+     "r": 230
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "lie",
+     "x": 0.44,
+     "y": 0.628,
+     "rot": -90,
+     "expr": "skeptical",
+     "prop": "phone"
+    }
+   ],
+   "text": [
+    {
+     "t": 0.2,
+     "text": "1:47",
+     "style": "day"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "tick"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "dur": 1.8,
+   "camera": {
+    "cx": 0.36,
+    "cy": 0.6,
+    "from": 2.6,
+    "to": 2.75
+   },
+   "props": [
+    {
+     "type": "bed",
+     "x": 0.3,
+     "y": 0.78
+    },
+    {
+     "type": "glow",
+     "id": "glow",
+     "x": 0.37,
+     "y": 0.6,
+     "r": 230
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "lie",
+     "x": 0.44,
+     "y": 0.628,
+     "rot": -90,
+     "expr": "skeptical",
+     "prop": "phone"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.5,
+     "do": "tween",
+     "sel": "@glow",
+     "vars": {
+      "opacity": 0.5
+     },
+     "dur": 0.1
+    },
+    {
+     "t": 0.65,
+     "do": "tween",
+     "sel": "@glow",
+     "vars": {
+      "opacity": 1
+     },
+     "dur": 0.1
+    },
+    {
+     "t": 1.2,
+     "do": "tween",
+     "sel": "@glow",
+     "vars": {
+      "opacity": 0.55
+     },
+     "dur": 0.1
+    },
+    {
+     "t": 1.35,
+     "do": "tween",
+     "sel": "@glow",
+     "vars": {
+      "opacity": 1
+     },
+     "dur": 0.1
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "click"
+    },
+    {
+     "t": 1.2,
+     "name": "click"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "dur": 1.6,
+   "camera": {
+    "cx": 0.5,
+    "cy": 0.5,
+    "from": 1.0,
+    "to": 1.12
+   },
+   "props": [
+    {
+     "type": "clock",
+     "x": 0.5,
+     "y": 0.5,
+     "text": "2:58",
+     "scale": 2.4
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.1,
+     "name": "tick"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "dur": 2.4,
+   "camera": {
+    "cx": 0.5,
+    "cy": 0.58,
+    "from": 1.35,
+    "to": 1.45
+   },
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    },
+    {
+     "type": "bed",
+     "x": 0.3,
+     "y": 0.78
+    },
+    {
+     "type": "glow",
+     "x": 0.37,
+     "y": 0.6,
+     "r": 230
+    }
+   ],
+   "actors": [
+    {
+     "id": "sh",
+     "pose": "slump",
+     "x": 0.62,
+     "y": 0.661,
+     "scale": 0.6,
+     "shadow": true
+    },
+    {
+     "id": "t",
+     "pose": "lie",
+     "x": 0.44,
+     "y": 0.628,
+     "rot": -90,
+     "expr": "skeptical",
+     "prop": "phone"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.1,
+     "actor": "sh",
+     "do": "move",
+     "scale": 1.35,
+     "y": 0.6,
+     "dur": 1.6
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.1,
+     "name": "alert"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "dur": 2.4,
+   "camera": {
+    "cx": 0.6,
+    "cy": 0.33,
+    "from": 2.3,
+    "to": 2.45
+   },
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    }
+   ],
+   "actors": [
+    {
+     "id": "sh",
+     "pose": "reach",
+     "x": 0.62,
+     "y": 0.6,
+     "scale": 1.35,
+     "shadow": true
+    }
+   ],
+   "text": [
+    {
+     "t": 0.3,
+     "dur": 2.0,
+     "text": "thêm 1 video nữa thôi",
+     "style": "whisper",
+     "y": 0.13
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "dur": 2.0,
+   "in": "fade",
+   "camera": {
+    "cx": 0.42,
+    "cy": 0.62,
+    "from": 1.1,
+    "to": 1.0
+   },
+   "props": [
+    {
+     "type": "bed",
+     "x": 0.3,
+     "y": 0.78
+    },
+    {
+     "type": "glow",
+     "id": "glow",
+     "x": 0.37,
+     "y": 0.6,
+     "r": 230
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "lie",
+     "x": 0.44,
+     "y": 0.628,
+     "rot": -90,
+     "expr": "skeptical",
+     "prop": "phone"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.6,
+     "actor": "t",
+     "do": "expr",
+     "expr": "blink"
+    },
+    {
+     "t": 0.9,
+     "do": "tween",
+     "sel": "@glow",
+     "vars": {
+      "opacity": 0.2
+     },
+     "dur": 0.9
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "dur": 2.6,
+   "bg": "#121220",
+   "pool": "#3A2E3E",
+   "pool_at": [
+    62,
+    30
+   ],
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    },
+    {
+     "type": "window",
+     "x": 0.6,
+     "y": 0.18,
+     "night": false
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "slump",
+     "x": 0.2,
+     "y": 0.661,
+     "expr": "skeptical"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.1,
+     "actor": "t",
+     "do": "walk",
+     "x": 0.42,
+     "dur": 2.4,
+     "end_pose": "slump",
+     "step": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "dur": 2.0,
+   "bg": "#121220",
+   "camera": {
+    "cx": 0.5,
+    "cy": 0.55,
+    "from": 1.7,
+    "to": 1.8
+   },
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    },
+    {
+     "type": "glow",
+     "id": "glow",
+     "x": 0.5,
+     "y": 0.55,
+     "r": 200
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "stand",
+     "x": 0.5,
+     "y": 0.661,
+     "expr": "neutral"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.0,
+     "do": "tween",
+     "sel": "@glow",
+     "vars": {
+      "opacity": 0
+     },
+     "dur": 0.01
+    },
+    {
+     "t": 0.3,
+     "actor": "t",
+     "do": "pose",
+     "pose": "phone",
+     "dur": 0.35
+    },
+    {
+     "t": 0.3,
+     "actor": "t",
+     "do": "prop",
+     "prop": "phone",
+     "show": true
+    },
+    {
+     "t": 0.4,
+     "do": "tween",
+     "sel": "@glow",
+     "vars": {
+      "opacity": 1
+     },
+     "dur": 0.3
+    },
+    {
+     "t": 0.8,
+     "actor": "t",
+     "do": "expr",
+     "expr": "skeptical"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "dur": 2.4,
+   "camera": {
+    "cx": 0.5,
+    "cy": 0.46,
+    "from": 1.0,
+    "to": 1.1
+   },
+   "props": [
+    {
+     "type": "screentime",
+     "x": 0.5,
+     "y": 0.46,
+     "text": "7 giờ 12 phút",
+     "scale": 2.0
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "alert"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "dur": 2.2,
+   "bg": "#121220",
+   "camera": {
+    "cx": 0.5,
+    "cy": 0.5,
+    "from": 2.8,
+    "to": 2.9
+   },
+   "props": [
+    {
+     "type": "glow",
+     "x": 0.5,
+     "y": 0.56,
+     "r": 220
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "phone",
+     "x": 0.5,
+     "y": 0.661,
+     "expr": "skeptical",
+     "prop": "phone"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.7,
+     "actor": "t",
+     "do": "expr",
+     "expr": "shocked"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.7,
+     "name": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "dur": 2.6,
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    },
+    {
+     "type": "box",
+     "id": "box",
+     "x": 0.58,
+     "y": 0.78
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "stand",
+     "x": 0.44,
+     "y": 0.661,
+     "expr": "thinking",
+     "prop": "phone"
+    }
+   ],
+   "text": [
+    {
+     "t": 0.2,
+     "text": "NGÀY 1",
+     "style": "day"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.3,
+     "actor": "t",
+     "do": "pose",
+     "pose": "box",
+     "dur": 0.6
+    },
+    {
+     "t": 1.0,
+     "actor": "t",
+     "do": "prop",
+     "prop": "phone",
+     "show": false
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "dur": 1.6,
+   "camera": {
+    "cx": 0.58,
+    "cy": 0.72,
+    "from": 3.2,
+    "to": 3.3
+   },
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    },
+    {
+     "type": "box",
+     "id": "box",
+     "x": 0.58,
+     "y": 0.78
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.0,
+     "do": "tween",
+     "sel": "@box-lid",
+     "vars": {
+      "attr": {
+       "transform": "rotate(-70)"
+      }
+     },
+     "dur": 0.01
+    },
+    {
+     "t": 0.4,
+     "do": "tween",
+     "sel": "@box-lid",
+     "vars": {
+      "attr": {
+       "transform": "rotate(0)"
+      }
+     },
+     "dur": 0.25,
+     "ease": "power3.in"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.62,
+     "name": "thud"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "dur": 2.2,
+   "camera": {
+    "cx": 0.47,
+    "cy": 0.57,
+    "from": 2.4,
+    "to": 2.5
+   },
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    },
+    {
+     "type": "box",
+     "id": "box",
+     "x": 0.58,
+     "y": 0.78
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "shake",
+     "x": 0.44,
+     "y": 0.661,
+     "expr": "shocked"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.2,
+     "actor": "t",
+     "do": "tween",
+     "sel": "@t-farmR",
+     "vars": {
+      "attr": {
+       "transform": "rotate(-62)"
+      },
+      "repeat": 9,
+      "yoyo": true
+     },
+     "dur": 0.06
+    },
+    {
+     "t": 1.0,
+     "do": "tween",
+     "sel": "@box",
+     "vars": {
+      "x": 6,
+      "repeat": 7,
+      "yoyo": true
+     },
+     "dur": 0.05
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.0,
+     "name": "buzz"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "dur": 3.0,
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    },
+    {
+     "type": "box",
+     "x": 0.58,
+     "y": 0.78
+    }
+   ],
+   "actors": [
+    {
+     "id": "sh",
+     "pose": "slump",
+     "x": 0.74,
+     "y": 0.6,
+     "scale": 1.3,
+     "shadow": true
+    },
+    {
+     "id": "t",
+     "pose": "slump",
+     "x": 0.44,
+     "y": 0.661,
+     "expr": "skeptical"
+    }
+   ],
+   "text": [
+    {
+     "t": 0.5,
+     "dur": 2.3,
+     "text": "mày không làm được đâu",
+     "style": "whisper",
+     "y": 0.16
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.2,
+     "actor": "sh",
+     "do": "move",
+     "x": 0.62,
+     "dur": 1.6
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "alert"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "dur": 2.6,
+   "in": "fade",
+   "camera": {
+    "cx": 0.36,
+    "cy": 0.62,
+    "from": 2.2,
+    "to": 2.3
+   },
+   "props": [
+    {
+     "type": "bed",
+     "x": 0.3,
+     "y": 0.78
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "lie",
+     "x": 0.44,
+     "y": 0.628,
+     "rot": -90,
+     "expr": "neutral"
+    }
+   ],
+   "actions": [
+    {
+     "t": 1.4,
+     "actor": "t",
+     "do": "expr",
+     "expr": "thinking"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "dur": 1.8,
+   "camera": {
+    "cx": 0.5,
+    "cy": 0.5,
+    "from": 1.15,
+    "to": 1.0
+   },
+   "props": [
+    {
+     "type": "clock",
+     "x": 0.5,
+     "y": 0.5,
+     "text": "1:47",
+     "scale": 2.4
+    }
+   ],
+   "text": [
+    {
+     "t": 0.15,
+     "text": "NGÀY 3",
+     "style": "day"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.15,
+     "name": "pop"
+    },
+    {
+     "t": 0.8,
+     "name": "tick"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "dur": 2.4,
+   "camera": {
+    "cx": 0.55,
+    "cy": 0.64,
+    "from": 1.3,
+    "to": 1.45
+   },
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    },
+    {
+     "type": "box",
+     "id": "box",
+     "x": 0.62,
+     "y": 0.78
+    },
+    {
+     "type": "glow",
+     "id": "glow",
+     "x": 0.62,
+     "y": 0.68,
+     "r": 220
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "stand",
+     "x": 0.42,
+     "y": 0.661,
+     "expr": "thinking"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.0,
+     "do": "tween",
+     "sel": "@glow",
+     "vars": {
+      "opacity": 0
+     },
+     "dur": 0.01
+    },
+    {
+     "t": 0.3,
+     "actor": "t",
+     "do": "pose",
+     "pose": "box",
+     "dur": 0.7
+    },
+    {
+     "t": 1.1,
+     "do": "tween",
+     "sel": "@box-lid",
+     "vars": {
+      "attr": {
+       "transform": "rotate(-75)"
+      }
+     },
+     "dur": 0.3
+    },
+    {
+     "t": 1.2,
+     "do": "tween",
+     "sel": "@glow",
+     "vars": {
+      "opacity": 1
+     },
+     "dur": 0.4
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.1,
+     "name": "click"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "dur": 1.6,
+   "camera": {
+    "cx": 0.46,
+    "cy": 0.5,
+    "from": 2.8,
+    "to": 2.95
+   },
+   "props": [
+    {
+     "type": "glow",
+     "x": 0.47,
+     "y": 0.55,
+     "r": 240
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "phone",
+     "x": 0.46,
+     "y": 0.661,
+     "expr": "skeptical",
+     "prop": "phone"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "dur": 2.4,
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    },
+    {
+     "type": "glow",
+     "x": 0.46,
+     "y": 0.5,
+     "r": 220
+    }
+   ],
+   "actors": [
+    {
+     "id": "sh",
+     "pose": "slump",
+     "x": 0.66,
+     "y": 0.58,
+     "scale": 1.5,
+     "shadow": true
+    },
+    {
+     "id": "t",
+     "pose": "phone",
+     "x": 0.46,
+     "y": 0.661,
+     "expr": "skeptical",
+     "prop": "phone"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.3,
+     "actor": "sh",
+     "do": "pose",
+     "pose": "victory",
+     "dur": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.3,
+     "name": "alert"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "dur": 2.4,
+   "bg": "#141220",
+   "pool": "#3A2E3E",
+   "pool_at": [
+    80,
+    40
+   ],
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "stand",
+     "x": 0.15,
+     "y": 0.661,
+     "expr": "neutral"
+    }
+   ],
+   "text": [
+    {
+     "t": 0.15,
+     "text": "NGÀY 9",
+     "style": "day"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.0,
+     "actor": "t",
+     "do": "walk",
+     "x": 0.55,
+     "dur": 2.3,
+     "step": 0.45
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.15,
+     "name": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "dur": 2.4,
+   "camera": {
+    "cx": 0.56,
+    "cy": 0.58,
+    "from": 1.5,
+    "to": 1.6
+   },
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    },
+    {
+     "type": "glow",
+     "x": 0.5,
+     "y": 0.52,
+     "r": 260
+    }
+   ],
+   "actors": [
+    {
+     "id": "sh",
+     "pose": "slump",
+     "x": 0.72,
+     "y": 0.69,
+     "scale": 0.75,
+     "shadow": true
+    },
+    {
+     "id": "t",
+     "pose": "read",
+     "x": 0.5,
+     "y": 0.661,
+     "expr": "thinking",
+     "prop": "book"
+    }
+   ],
+   "text": [
+    {
+     "t": 0.15,
+     "text": "NGÀY 14",
+     "style": "day"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.15,
+     "name": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "dur": 1.6,
+   "camera": {
+    "cx": 0.5,
+    "cy": 0.5,
+    "from": 1.0,
+    "to": 1.1
+   },
+   "props": [
+    {
+     "type": "clock",
+     "x": 0.5,
+     "y": 0.5,
+     "text": "1:47",
+     "scale": 2.0
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "name": "tick"
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "dur": 2.6,
+   "camera": {
+    "cx": 0.5,
+    "cy": 0.62,
+    "from": 1.4,
+    "to": 1.5
+   },
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    },
+    {
+     "type": "box",
+     "x": 0.62,
+     "y": 0.78
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "stand",
+     "x": 0.44,
+     "y": 0.661,
+     "expr": "thinking"
+    }
+   ],
+   "text": [
+    {
+     "t": 0.3,
+     "dur": 1.6,
+     "text": "chỉ 5 phút thôi mà",
+     "style": "whisper",
+     "y": 0.16,
+     "size": 44
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.3,
+     "actor": "t",
+     "do": "pose",
+     "pose": "reach",
+     "dur": 0.8,
+     "ease": "sine.out"
+    },
+    {
+     "t": 1.6,
+     "actor": "t",
+     "do": "pose",
+     "pose": "stand",
+     "dur": 0.5
+    },
+    {
+     "t": 1.6,
+     "actor": "t",
+     "do": "expr",
+     "expr": "neutral"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.6,
+     "name": "thud"
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "dur": 2.4,
+   "bg": "#16131F",
+   "pool": "#45324A",
+   "pool_at": [
+    85,
+    35
+   ],
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "runA",
+     "x": 0.08,
+     "y": 0.661,
+     "expr": "happy"
+    }
+   ],
+   "text": [
+    {
+     "t": 0.15,
+     "text": "NGÀY 21",
+     "style": "day"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.0,
+     "actor": "t",
+     "do": "run",
+     "x": 0.85,
+     "dur": 2.3
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.15,
+     "name": "pop"
+    },
+    {
+     "t": 0.2,
+     "name": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "dur": 2.2,
+   "camera": {
+    "cx": 0.55,
+    "cy": 0.62,
+    "from": 1.3,
+    "to": 1.4
+   },
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    }
+   ],
+   "actors": [
+    {
+     "id": "sh",
+     "pose": "slump",
+     "x": 0.6,
+     "y": 0.72,
+     "scale": 0.5,
+     "shadow": true
+    },
+    {
+     "id": "t",
+     "pose": "stand",
+     "x": 0.3,
+     "y": 0.661,
+     "expr": "neutral"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.1,
+     "actor": "t",
+     "do": "walk",
+     "x": 0.82,
+     "dur": 2.0
+    },
+    {
+     "t": 0.8,
+     "do": "tween",
+     "sel": "@sh",
+     "vars": {
+      "opacity": 0.25
+     },
+     "dur": 1.2
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "dur": 2.4,
+   "in": "fade",
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    },
+    {
+     "type": "bed",
+     "x": 0.3,
+     "y": 0.78
+    },
+    {
+     "type": "window",
+     "x": 0.62,
+     "y": 0.18,
+     "night": true
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "lie",
+     "x": 0.44,
+     "y": 0.628,
+     "rot": -90,
+     "expr": "blink"
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "dur": 2.0,
+   "camera": {
+    "cx": 0.36,
+    "cy": 0.62,
+    "from": 2.6,
+    "to": 2.7
+   },
+   "props": [
+    {
+     "type": "bed",
+     "x": 0.3,
+     "y": 0.78
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "lie",
+     "x": 0.44,
+     "y": 0.628,
+     "rot": -90,
+     "expr": "blink"
+    }
+   ]
+  },
+  {
+   "id": "s28",
+   "dur": 3.0,
+   "pool": "#3B2340",
+   "pool_at": [
+    70,
+    80
+   ],
+   "props": [
+    {
+     "type": "hill",
+     "id": "hill",
+     "x": 0.55,
+     "y": 0.52
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "runA",
+     "x": 0.12,
+     "y": 0.69,
+     "scale": 0.8,
+     "expr": "happy"
+    }
+   ],
+   "text": [
+    {
+     "t": 0.15,
+     "text": "NGÀY 30",
+     "style": "day"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.0,
+     "do": "tween",
+     "sel": "@hill-skyrect",
+     "vars": {
+      "opacity": 0.6
+     },
+     "dur": 2.9,
+     "ease": "none"
+    },
+    {
+     "t": 0.0,
+     "actor": "t",
+     "do": "run",
+     "x": 0.33,
+     "y": 0.56,
+     "dur": 2.9
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.15,
+     "name": "pop"
+    },
+    {
+     "t": 0.2,
+     "name": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s29",
+   "dur": 2.4,
+   "camera": {
+    "cx": 0.45,
+    "cy": 0.45,
+    "from": 1.8,
+    "to": 1.9
+   },
+   "props": [
+    {
+     "type": "hill",
+     "id": "hill",
+     "x": 0.55,
+     "y": 0.52
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "runA",
+     "x": 0.36,
+     "y": 0.54,
+     "scale": 0.8,
+     "expr": "happy"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.0,
+     "do": "tween",
+     "sel": "@hill-skyrect",
+     "vars": {
+      "opacity": 0.75
+     },
+     "dur": 0.01
+    },
+    {
+     "t": 0.0,
+     "actor": "t",
+     "do": "run",
+     "x": 0.52,
+     "y": 0.42,
+     "dur": 2.3,
+     "end_pose": "stand"
+    }
+   ]
+  },
+  {
+   "id": "s30",
+   "dur": 2.3,
+   "camera": {
+    "cx": 0.55,
+    "cy": 0.45,
+    "from": 1.2,
+    "to": 1.0
+   },
+   "props": [
+    {
+     "type": "hill",
+     "id": "hill",
+     "x": 0.55,
+     "y": 0.52
+    }
+   ],
+   "actors": [
+    {
+     "id": "sh",
+     "pose": "slump",
+     "x": 0.66,
+     "y": 0.42,
+     "scale": 0.7,
+     "shadow": true
+    },
+    {
+     "id": "t",
+     "pose": "stand",
+     "x": 0.55,
+     "y": 0.398,
+     "scale": 0.8,
+     "expr": "happy"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.0,
+     "do": "tween",
+     "sel": "@hill-skyrect",
+     "vars": {
+      "opacity": 1
+     },
+     "dur": 0.4
+    },
+    {
+     "t": 0.0,
+     "do": "tween",
+     "sel": "@hill-sun",
+     "vars": {
+      "attr": {
+       "cy": 430
+      }
+     },
+     "dur": 2.5,
+     "ease": "sine.out"
+    },
+    {
+     "t": 0.5,
+     "actor": "t",
+     "do": "pose",
+     "pose": "victory",
+     "dur": 0.5
+    },
+    {
+     "t": 0.7,
+     "do": "tween",
+     "sel": "@sh",
+     "vars": {
+      "opacity": 0,
+      "scale": 1.4,
+      "transformOrigin": "50% 100%"
+     },
+     "dur": 1.6
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s31",
+   "dur": 1.6,
+   "camera": {
+    "cx": 0.55,
+    "cy": 0.29,
+    "from": 3.0,
+    "to": 3.1
+   },
+   "props": [
+    {
+     "type": "hill",
+     "id": "hill",
+     "x": 0.55,
+     "y": 0.52
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "victory",
+     "x": 0.55,
+     "y": 0.398,
+     "scale": 0.8,
+     "expr": "happy"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.0,
+     "do": "tween",
+     "sel": "@hill-skyrect",
+     "vars": {
+      "opacity": 1
+     },
+     "dur": 0.01
+    },
+    {
+     "t": 0.0,
+     "do": "tween",
+     "sel": "@hill-sun",
+     "vars": {
+      "attr": {
+       "cy": 380
+      }
+     },
+     "dur": 0.01
+    },
+    {
+     "t": 0.9,
+     "actor": "t",
+     "do": "expr",
+     "expr": "wink"
+    }
+   ]
+  },
+  {
+   "id": "s32",
+   "dur": 4.2,
+   "props": [
+    {
+     "type": "hill",
+     "id": "hill",
+     "x": 0.55,
+     "y": 0.62
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "stand",
+     "x": 0.55,
+     "y": 0.535,
+     "scale": 0.55,
+     "expr": "happy"
+    }
+   ],
+   "text": [
+    {
+     "t": 0.15,
+     "dur": 3.95,
+     "text": "Bóng lướt không biến mất.|Nó chỉ không còn to hơn mình.",
+     "style": "line",
+     "y": 0.12
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.0,
+     "do": "tween",
+     "sel": "@hill-skyrect",
+     "vars": {
+      "opacity": 1
+     },
+     "dur": 0.01
+    },
+    {
+     "t": 0.0,
+     "do": "tween",
+     "sel": "@hill-sun",
+     "vars": {
+      "attr": {
+       "cy": 470
+      }
+     },
+     "dur": 4.1,
+     "ease": "none"
+    }
+   ]
+  },
+  {
+   "id": "s33",
+   "dur": 5.0,
+   "in": "fade",
+   "camera": {
+    "cx": 0.5,
+    "cy": 0.45,
+    "from": 1.0,
+    "to": 1.06
+   },
+   "text": [
+    {
+     "t": 0.5,
+     "text": "30 NGÀY KHÔNG LƯỚT",
+     "style": "title",
+     "y": 0.38
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.5,
+     "name": "thud"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.5,
+     "do": "tween",
+     "sel": "@tx0",
+     "vars": {
+      "scale": 1.06
+     },
+     "dur": 4.5,
+     "ease": "none"
+    }
+   ]
+  },
+  {
+   "id": "s34",
+   "dur": 4.4,
+   "text": [
+    {
+     "t": 0.2,
+     "text": "30 NGÀY KHÔNG LƯỚT",
+     "style": "title",
+     "y": 0.3,
+     "size": 90
+    },
+    {
+     "t": 0.7,
+     "text": "Thời gian vẫn còn đó.|[[Lấy lại đi.]]",
+     "style": "sub",
+     "y": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.7,
+     "name": "pop"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.7,
+     "do": "tween",
+     "sel": "@tx1",
+     "vars": {
+      "scale": 1.05
+     },
+     "dur": 3.7,
+     "ease": "none"
+    }
+   ]
+  },
+  {
+   "id": "s35",
+   "dur": 5.4,
+   "bg": "#16131F",
+   "pool": "#45324A",
+   "pool_at": [
+    95,
+    60
+   ],
+   "props": [
+    {
+     "type": "floor",
+     "y": 0.78
+    }
+   ],
+   "actors": [
+    {
+     "id": "t",
+     "pose": "stand",
+     "x": 0.3,
+     "y": 0.661,
+     "scale": 0.8,
+     "expr": "happy"
+    }
+   ],
+   "actions": [
+    {
+     "t": 0.3,
+     "actor": "t",
+     "do": "walk",
+     "x": 1.08,
+     "dur": 4.6,
+     "step": 0.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+Đặt file nhạc của bạn vào đây, đặt tên nhac-phim.mp3 (nhạc không lời, ~90 BPM, dài ≥ 90 giây).
+Không có nhạc thì phim vẫn dựng được, chỉ có tiếng động.

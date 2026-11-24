@@ -13,17 +13,18 @@ from typing import Any
 
 from host_rig import build_lip_sync_rig_svg
 from motion_kit import esc, rich
+from motion_scenes_compare import COMPARE_CSS, COMPARE_SCENES
 from motion_scenes_footage import FOOTAGE_CSS, FOOTAGE_SCENES
 from motion_scenes_graphic import GRAPHIC_SCENES
 from motion_scenes_screen import SCREEN_SCENES
 from motion_styles import motion_css
 
-SCENES = {**SCREEN_SCENES, **GRAPHIC_SCENES, **FOOTAGE_SCENES}
+SCENES = {**SCREEN_SCENES, **GRAPHIC_SCENES, **FOOTAGE_SCENES, **COMPARE_SCENES}
 ALL_MOUTHS = ("v0", "v1", "v2")
 SCREEN_TYPES = set(SCREEN_SCENES)
 DEFAULT_HOST_POS = {
     "kinetic": "right", "chapter": "none", "big_number": "left", "flow": "none", "checklist": "right",
-    "kpi": "none", "retention": "corner", "demo3": "none",
+    "kpi": "none", "retention": "corner", "demo3": "none", "compare": "none", "film": "full",
 }
 TRANSITION_SFX = {"cut": "tick", "wipe": "whoosh", "zoom": "whoosh", "slide": "whoosh"}  # "none": silent continuation
 WIPE_COLORS = {"yellow": "#FFC83D", "cobalt": "#2D5BFF", "red": "#FF5C77", "navy": "#111427"}
@@ -41,6 +42,7 @@ def _layout(width: int, height: int) -> dict[str, dict[str, Any]]:
             "left": {"host": {**small, "left": 40}, "stage": (50, 170, 1030, 1400), "bubble": "left:60px;top:1330px"},
             "center": {"host": {"left": 220, "top": height - 690, "w": 640, "h": 720}, "stage": (50, 170, 1030, 1180), "bubble": "left:120px;top:1150px"},
             "none": {"host": None, "stage": (50, 170, 1030, 1760), "bubble": ""},
+            "full": {"host": None, "stage": (0, 0, width, height), "bubble": ""},
         }
     return {
         "right": {"host": {"left": 1450, "top": height - 465, "w": 440, "h": 495}, "stage": (80, 90, 1420, 1000), "bubble": "right:430px;top:560px"},
@@ -48,6 +50,7 @@ def _layout(width: int, height: int) -> dict[str, dict[str, Any]]:
         "corner": {"host": {"left": 1610, "top": height - 318, "w": 300, "h": 338}, "stage": (90, 90, 1590, 1010), "bubble": "right:300px;top:700px"},
         "center": {"host": {"left": 660, "top": height - 640, "w": 600, "h": 675}, "stage": (110, 70, 1810, 470), "bubble": "left:1230px;top:470px"},
         "none": {"host": None, "stage": (100, 90, 1820, 1000), "bubble": ""},
+        "full": {"host": None, "stage": (0, 0, width, height), "bubble": ""},  # film beats: video edge to edge
     }
 
 
@@ -83,7 +86,7 @@ def plan_beats(shots: list[dict]) -> list[dict]:
                     "arm": shot.get("pose", "idle")}
             host.update(b.get("host", {}))
             beat["host"] = host
-            beat.setdefault("bg", shot.get("bg", "ink" if b["type"] in ("terminal", "code_edit", "screenrec") else "navy"))
+            beat.setdefault("bg", shot.get("bg", "ink" if b["type"] in ("terminal", "code_edit", "screenrec", "film") else "navy"))
             beat.setdefault("tr", "cut")
             beat["progress"] = b.get("progress", shot.get("progress"))
             beats.append(beat)
@@ -235,7 +238,7 @@ def build_motion_html(shots: list[dict], width: int, height: int, title: str = "
   <meta charset="utf-8" />
   <title>{esc(title)}</title>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <style>{motion_css(width, height)}{FOOTAGE_CSS}</style>
+  <style>{motion_css(width, height)}{FOOTAGE_CSS}{COMPARE_CSS}</style>
 </head>
 <body>
   <div id="root" data-composition-id="main" data-start="0" data-duration="{total:.3f}" data-width="{width}" data-height="{height}">

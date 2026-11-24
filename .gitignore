@@ -1,4 +1,5 @@
 build/
+build-doc/
 out/
 .cache/
 __pycache__/

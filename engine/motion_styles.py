@@ -21,6 +21,14 @@ _TALL_CSS = """
 """
 
 
+def _dots(color: str) -> str:
+    """Dot-grid tile as an SVG data URI. Same look as radial-gradient(color 2px, transparent 2px) on 40px, but
+    HyperFrames does not count it as a "heavy overlay" (~40 radial-gradient scenes can capture black frames)."""
+    c = color.replace("#", "%23")
+    return (f"url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'>"
+            f"<circle cx='2' cy='2' r='2' fill='{c}'/></svg>\")")
+
+
 def _base_css(width: int, height: int) -> str:
     return f"""
     @font-face {{ font-family: 'BeVietnamPro'; src: url('assets/fonts/BeVietnamPro-Bold.ttf') format('truetype'); font-weight: 700; }}
@@ -34,9 +42,9 @@ def _base_css(width: int, height: int) -> str:
 
     /* ---------- scenes & section backgrounds ---------- */
     .scene {{ position: absolute; inset: 0; display: none; overflow: hidden; transform-origin: 50% 50%; }}
-    .bg-navy {{ background: {NAVY}; background-image: radial-gradient({BORDER} 2px, transparent 2px); background-size: 40px 40px; }}
+    .bg-navy {{ background: {NAVY}; background-image: {_dots(BORDER)}; background-size: 40px 40px; }}
     .bg-ink {{ background: #070912; }}
-    .bg-plum {{ background: #2A1430; background-image: radial-gradient(#4A2550 2px, transparent 2px); background-size: 40px 40px; }}
+    .bg-plum {{ background: #2A1430; background-image: {_dots("#4A2550")}; background-size: 40px 40px; }}
     .bg-cobalt {{ background: {COBALT}; }}
     .bg-yellow {{ background: {YELLOW}; color: {NAVY}; }}
     .bg-hazard {{ background: {NAVY}; }}
