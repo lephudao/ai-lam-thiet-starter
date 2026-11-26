@@ -9,6 +9,7 @@ Code thiệt mà kênh **AI Làm Thiệt** dùng trong video, chia theo từng t
 |---|---|---|---|---|
 | **Tập 1** | Làm video bằng code, sửa không cần render nháp | [`tap-01-video-bang-code/`](tap-01-video-bang-code/) | Video 30 giây: giọng đọc tiếng Việt, phụ đề, nhân vật robot nhép miệng | ★☆☆ dễ |
 | **Tập 2** | Làm hoạt hình bằng Claude: đo 15 phim triệu view rồi dựng | [`tap-02-lam-hoat-hinh/`](tap-02-lam-hoat-hinh/) | Phim hoạt hình không lời 88 giây ("30 Ngày Không Lướt") + bộ đo phim | ★★☆ vừa |
+| **Tập 3** | Làm video giải thích có lời + đồ thị sống bằng Claude Code | [`tap-03-video-giai-thich/`](tap-03-video-giai-thich/) | Video giải thích 2 phút ("Bẫy Lương 30 Triệu") + 4 loại đồ thị + 3 bộ vỏ nhân vật + bản dọc 9:16 | ★★☆ vừa |
 
 Mỗi thư mục có file **README.md** riêng, hướng dẫn từng bước cho đúng tập đó.
 Thư mục `engine/` là phần máy dùng chung cho mọi tập: **không cần đụng tới**.
@@ -38,6 +39,11 @@ Claude Code là trợ lý AI chạy trong cửa sổ dòng lệnh (terminal) ho�
 Đọc README.md và tap-02-lam-hoat-hinh/README.md. Kiểm tra máy đã cài đủ công cụ chưa, thiếu thì hướng dẫn mình cài. Rồi chạy bước "xem ảnh từng cảnh" của phim mẫu, sau đó xuất phim ra MP4. Gặp lỗi thì tự sửa và giải thích ngắn cho mình hiểu.
 ```
 
+**Tập 3:**
+```
+Đọc README.md và tap-03-video-giai-thich/README.md. Kiểm tra máy đã cài đủ công cụ chưa, thiếu thì hướng dẫn mình cài. Rồi chạy bước --xem chụp ảnh nháp của video giải thích mẫu, mở ảnh cho mình duyệt rồi xuất ra MP4.
+```
+
 Muốn đổi nội dung thì cứ nói, ví dụ: *"Đổi phim tập 2 thành chuyện bỏ uống trà sữa 30 ngày, giữ nguyên nhịp cắt"* hoặc *"Đổi áo nhân vật sang màu xanh lá"*. Claude sẽ sửa file và dựng lại cho bạn xem.
 
 ## Cấu trúc thư mục
@@ -46,9 +52,10 @@ Muốn đổi nội dung thì cứ nói, ví dụ: *"Đổi phim tập 2 thành 
 ai-lam-thiet-starter/
 ├── README.md                 ← bạn đang đọc
 ├── HUONG-DAN-CAI-DAT.md      ← cài công cụ từ số 0
-├── requirements.txt          ← thư viện Python cần cho cả 2 tập
+├── requirements.txt          ← thư viện Python cho mọi tập
 ├── tap-01-video-bang-code/   ← TẬP 1: video có giọng đọc + nhân vật robot
 ├── tap-02-lam-hoat-hinh/     ← TẬP 2: phim hoạt hình không lời + bộ đo phim
+├── tap-03-video-giai-thich/  ← TẬP 3: video giải thích có lời + 4 đồ thị sống + 3 gói nhân vật
 ├── engine/                   ← máy dùng chung (không cần sửa)
 └── assets/fonts/             ← font Be Vietnam Pro (giấy phép OFL)
 ```

@@ -1,0 +1,1168 @@
+{
+  "title": "Bẫy Lương 30 Triệu Ở Sài Gòn",
+  "style_pack": "vault_capsule",
+  "bpm": 96.0,
+  "music_level": 0.5,
+  "look": {
+    "pool": true,
+    "palette": "editorial_warm"
+  },
+  "lines": [
+    {
+      "id": "ex01",
+      "text": "Hồi mới đi làm ở Sài Gòn với mức lương mười hai triệu, cuối tháng Minh vẫn dư đều đặn hai triệu tư.",
+      "pause_after_s": 0.65,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "chart",
+          "chart": {
+            "kind": "counter_freeze",
+            "kicker": "LƯƠNG THÁNG ĐẦU TIÊN",
+            "steps": [
+              "8,0 triệu",
+              "10,0 triệu",
+              "12,0 triệu"
+            ],
+            "freeze_idx": 2,
+            "freeze_at": "mười hai triệu",
+            "badge": "VẪN DƯ 2,4 TRIỆU"
+          }
+        },
+        {
+          "at": "cuối tháng",
+          "mode": "stage",
+          "stage": {
+            "kind": "room_night",
+            "tag": "PHÒNG TRỌ ĐẦU ĐỜI"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "victory",
+              "x": 0.54,
+              "expr": "happy"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.24,
+            "pan_x": -0.08
+          },
+          "cut_sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "ex02",
+      "text": "Ba năm sau, lương Minh nhảy vọt lên ba mươi triệu một tháng, nhưng đúng tối hai mươi tám cuối tháng, tài khoản báo còn đúng không đồng.",
+      "pause_after_s": 0.72,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "stage",
+          "stage": {
+            "kind": "office_board",
+            "board_title": "THĂNG CHỨC · LƯƠNG MỚI"
+          },
+          "actors": [
+            {
+              "id": "e",
+              "role": "expert",
+              "pose": "point",
+              "x": 0.57,
+              "expr": "happy",
+              "facing": "right",
+              "v": {
+                "x": 0.32
+              }
+            },
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "talk",
+              "x": 0.74,
+              "expr": "happy",
+              "facing": "left",
+              "prop": "card",
+              "v": {
+                "x": 0.7
+              }
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.18,
+            "pan_x": 0.045,
+            "cy": 0.64
+          }
+        },
+        {
+          "at": "tối hai mươi tám",
+          "mode": "chart",
+          "cut_sfx": "whoosh",
+          "chart": {
+            "kind": "counter_freeze",
+            "kicker": "TỐI CUỐI THÁNG · SỐ DƯ",
+            "steps": [
+              "30,0 triệu",
+              "14,0 triệu",
+              "0 đồng"
+            ],
+            "freeze_idx": 2,
+            "freeze_at": "không đồng",
+            "tone": "danger",
+            "badge": "TÀI KHOẢN BÁO 0 ĐỒNG"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ex03",
+      "text": "Chuyện quái gì đã nuốt sạch mười tám triệu tăng thêm mỗi tháng mà bạn không hề nhận ra?",
+      "pause_after_s": 0.6,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "stage",
+          "stage": {
+            "kind": "closeup",
+            "tag": "ĐÊM CUỐI THÁNG"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "stress",
+              "x": 0.5,
+              "expr": "shocked"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.25,
+            "pan_x": 0.04
+          }
+        },
+        {
+          "at": "nuốt sạch",
+          "mode": "stage",
+          "stage": {
+            "kind": "room_night"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "slump",
+              "x": 0.54,
+              "expr": "skeptical",
+              "prop": "phone"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.24,
+            "pan_x": 0.08
+          },
+          "caption": {
+            "text": "Tiền lương bốc hơi đi đâu?",
+            "at": 0.08
+          },
+          "cut_sfx": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ex04",
+      "text": "Các nhà kinh tế học hành vi gọi cái bẫy vô hình này là hiệu ứng Đi-đơ-rô và trượt mức sống.",
+      "pause_after_s": 0.62,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "stage",
+          "stage": {
+            "kind": "office_board",
+            "board_title": "TRƯỢT MỨC SỐNG"
+          },
+          "actors": [
+            {
+              "id": "e",
+              "role": "expert",
+              "pose": "point",
+              "x": 0.58,
+              "expr": "neutral",
+              "facing": "left",
+              "v": {
+                "x": 0.34
+              }
+            },
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "stand",
+              "x": 0.75,
+              "expr": "skeptical",
+              "facing": "left",
+              "v": {
+                "x": 0.7
+              }
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.18,
+            "pan_x": 0.045,
+            "cy": 0.64
+          }
+        },
+        {
+          "at": "cái bẫy vô hình",
+          "mode": "stage",
+          "stage": {
+            "kind": "closeup_warm"
+          },
+          "actors": [
+            {
+              "id": "e",
+              "role": "expert",
+              "pose": "talk",
+              "x": 0.5,
+              "expr": "happy"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.06,
+            "pan_x": 0.015
+          },
+          "caption": {
+            "text": "Hiệu ứng Đi-đơ-rô",
+            "at": 0.08
+          },
+          "cut_sfx": "tick"
+        }
+      ]
+    },
+    {
+      "id": "ex05",
+      "text": "Nó không bắt đầu bằng chuyện bạn mua siêu xe, mà bắt đầu từ một câu tự thưởng nghe rất hợp lý ngày nhận lương mới.",
+      "pause_after_s": 0.58,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "stage",
+          "stage": {
+            "kind": "cafe_table",
+            "sign": "TỰ THƯỞNG NGÀY LƯƠNG"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "point",
+              "x": 0.34,
+              "expr": "happy",
+              "facing": "right",
+              "prop": "card",
+              "v": {
+                "x": 0.28
+              }
+            },
+            {
+              "id": "p",
+              "role": "peer",
+              "pose": "talk",
+              "x": 0.66,
+              "expr": "happy",
+              "facing": "left",
+              "v": {
+                "x": 0.72
+              }
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.24,
+            "pan_x": 0.08
+          }
+        },
+        {
+          "at": "mà bắt đầu",
+          "mode": "stage",
+          "stage": {
+            "kind": "closeup"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "talk",
+              "x": 0.5,
+              "expr": "happy",
+              "prop": "card"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.25,
+            "pan_x": 0.04
+          },
+          "caption": {
+            "text": "Một câu tự thưởng hợp lý",
+            "at": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "ex06",
+      "text": "Lương ba mươi củ rồi, chẳng lẽ còn ở phòng trọ nóng hầm hập bốn triệu? Thế là Minh dọn sang căn hộ dịch vụ mười triệu.",
+      "pause_after_s": 0.65,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "stage",
+          "stage": {
+            "kind": "room_night",
+            "tag": "PHÒNG CŨ NÓNG BỨC"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "stress",
+              "x": 0.53,
+              "expr": "skeptical"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.24,
+            "pan_x": -0.08
+          }
+        },
+        {
+          "at": "Thế là Minh",
+          "mode": "stage",
+          "stage": {
+            "kind": "office_board",
+            "board_title": "CĂN HỘ DỊCH VỤ MỚI"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "victory",
+              "x": 0.64,
+              "expr": "happy",
+              "prop": "phone"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.18,
+            "pan_x": 0.045,
+            "cy": 0.64
+          },
+          "cut_sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "ex07",
+      "text": "Nhưng căn hộ đẹp kéo theo hội bạn mới, ly cà phê vỉa hè hai mươi ngàn tự động đổi thành cà phê đặc sản bảy mươi lăm ngàn mỗi sáng.",
+      "pause_after_s": 0.65,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "stage",
+          "stage": {
+            "kind": "street_parallax"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "stand",
+              "x": 0.4,
+              "expr": "happy",
+              "facing": "right"
+            },
+            {
+              "id": "p",
+              "role": "peer",
+              "pose": "talk",
+              "x": 0.6,
+              "expr": "happy",
+              "facing": "left"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.06,
+            "pan_x": 0.015
+          }
+        },
+        {
+          "at": "ly cà phê",
+          "mode": "stage",
+          "stage": {
+            "kind": "cafe_table",
+            "sign": "CÀ PHÊ ĐẶC SẢN MỖI SÁNG"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "coffee",
+              "x": 0.34,
+              "expr": "happy",
+              "prop": "coffee",
+              "facing": "right",
+              "v": {
+                "x": 0.28
+              }
+            },
+            {
+              "id": "p",
+              "role": "peer",
+              "pose": "coffee",
+              "x": 0.66,
+              "expr": "happy",
+              "prop": "coffee",
+              "facing": "left",
+              "v": {
+                "x": 0.72
+              }
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.24,
+            "pan_x": 0.08
+          },
+          "cut_sfx": "tick"
+        }
+      ]
+    },
+    {
+      "id": "ex08",
+      "text": "Áo quần mới cần chiếc xe mới xứng tầm, thêm điện thoại trả góp không phần trăm, mỗi món lẻ chỉ vài triệu nên nhìn rất nhẹ.",
+      "pause_after_s": 0.62,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "stage",
+          "stage": {
+            "kind": "closeup_warm"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "talk",
+              "x": 0.5,
+              "expr": "happy",
+              "prop": "phone"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.25,
+            "pan_x": 0.04
+          },
+          "caption": {
+            "text": "Trả góp nhìn rất nhẹ",
+            "at": 0.08
+          }
+        },
+        {
+          "at": "mỗi món lẻ",
+          "mode": "stage",
+          "stage": {
+            "kind": "room_night",
+            "tag": "GÓP LẺ CỘNG DỒN"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "slump",
+              "x": 0.52,
+              "expr": "shocked",
+              "prop": "card"
+            },
+            {
+              "id": "p",
+              "role": "peer",
+              "pose": "point",
+              "x": 0.72,
+              "expr": "neutral",
+              "facing": "left",
+              "v": {
+                "x": 0.76
+              }
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.06,
+            "pan_x": 0.015
+          },
+          "cut_sfx": "alert"
+        }
+      ]
+    },
+    {
+      "id": "ex09",
+      "text": "Hãy xếp thử ba mươi triệu tiền lương của Minh thành một trăm chấm sáng trên màn hình để thấy nó bốc hơi thế nào.",
+      "pause_after_s": 0.6,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "stage",
+          "stage": {
+            "kind": "office_board",
+            "board_title": "BẢN ĐỒ TIỀN LƯƠNG"
+          },
+          "actors": [
+            {
+              "id": "e",
+              "role": "expert",
+              "pose": "point",
+              "x": 0.58,
+              "expr": "neutral",
+              "facing": "left",
+              "v": {
+                "x": 0.36
+              }
+            },
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "stand",
+              "x": 0.75,
+              "expr": "skeptical",
+              "facing": "left",
+              "v": {
+                "x": 0.72
+              }
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.18,
+            "pan_x": 0.045,
+            "cy": 0.64
+          }
+        },
+        {
+          "at": "thấy nó bốc hơi",
+          "mode": "stage",
+          "stage": {
+            "kind": "closeup"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "stand",
+              "x": 0.5,
+              "expr": "shocked"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.06,
+            "pan_x": 0.015
+          },
+          "caption": {
+            "text": "Nhìn kỹ từng phần chi tiêu",
+            "at": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "ex10",
+      "text": "Bốn mươi chấm đầu bay vào tiền nhà và hóa đơn; ba mươi chấm kế tiếp tan ở quán ăn; ba mươi chấm cuối kẹt cứng trong kỳ trả góp.",
+      "pause_after_s": 0.68,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "chart",
+          "chart": {
+            "kind": "dot_matrix",
+            "title": "100 chấm = 30 triệu tiền lương",
+            "groups": [
+              {
+                "n": 40,
+                "color": "#6390FF",
+                "label": "40% Nhà mới & hóa đơn",
+                "at": 0.08
+              },
+              {
+                "n": 30,
+                "color": "#FFC83D",
+                "label": "30% Ăn ngoài & giao tiếp",
+                "at": 0.34
+              },
+              {
+                "n": 30,
+                "color": "#FF6B81",
+                "label": "30% Kỳ trả góp cố định",
+                "at": 0.56
+              }
+            ]
+          }
+        },
+        {
+          "at": "ba mươi chấm cuối",
+          "mode": "stage",
+          "stage": {
+            "kind": "closeup_warm"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "stress",
+              "x": 0.5,
+              "expr": "shocked"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.25,
+            "pan_x": 0.04
+          },
+          "caption": {
+            "text": "Sạch bách cuối tháng",
+            "at": 0.08
+          },
+          "cut_sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "id": "ex11",
+      "text": "Khi đặt hai đường cong lên cùng một trục, bạn mới thấy sự thật giật mình của phần lớn người đi làm.",
+      "pause_after_s": 0.6,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "stage",
+          "stage": {
+            "kind": "cafe_table",
+            "sign": "HAI ĐƯỜNG CONG TÀI CHÍNH"
+          },
+          "actors": [
+            {
+              "id": "e",
+              "role": "expert",
+              "pose": "talk",
+              "x": 0.34,
+              "expr": "neutral",
+              "facing": "right",
+              "v": {
+                "x": 0.28
+              }
+            },
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "stand",
+              "x": 0.66,
+              "expr": "skeptical",
+              "facing": "left",
+              "v": {
+                "x": 0.72
+              }
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.24,
+            "pan_x": -0.08
+          }
+        },
+        {
+          "at": "bạn mới thấy",
+          "mode": "chart",
+          "cut_sfx": "whoosh",
+          "chart": {
+            "kind": "dual_curve",
+            "title": "Thu nhập tăng vọt · Tiền dư tụt đáy",
+            "label_a": "Lương: 12tr → 30tr",
+            "pin_text": "Cuối tháng: 0 đồng",
+            "b_at": 0.28,
+            "pin_at": 0.54
+          }
+        }
+      ]
+    },
+    {
+      "id": "ex12",
+      "text": "Đường thu nhập dốc ngược lên gấp hai rưỡi, nhưng đường tự do tài chính lại đi ngang rồi cắm thẳng xuống đáy.",
+      "pause_after_s": 0.66,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "stage",
+          "stage": {
+            "kind": "office_board",
+            "board_title": "CHI PHÍ NUỐT THU NHẬP"
+          },
+          "actors": [
+            {
+              "id": "e",
+              "role": "expert",
+              "pose": "point",
+              "x": 0.58,
+              "expr": "neutral",
+              "facing": "left",
+              "v": {
+                "x": 0.34
+              }
+            },
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "slump",
+              "x": 0.75,
+              "expr": "shocked",
+              "facing": "left",
+              "v": {
+                "x": 0.7
+              }
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.06,
+            "pan_x": 0.015
+          }
+        },
+        {
+          "at": "nhưng đường tự do",
+          "mode": "stage",
+          "stage": {
+            "kind": "closeup"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "stress",
+              "x": 0.5,
+              "expr": "shocked"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.25,
+            "pan_x": 0.04
+          },
+          "caption": {
+            "text": "Tự do tài chính cắm xuống đáy",
+            "at": 0.08
+          },
+          "cut_sfx": "alert"
+        }
+      ]
+    },
+    {
+      "id": "ex13",
+      "text": "Nguy hiểm hơn, khi chi phí cố định đã phình lên ba mươi triệu, bạn không dám nghỉ phép hay đổi việc dù áp lực tới mấy.",
+      "pause_after_s": 0.65,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "stage",
+          "stage": {
+            "kind": "street_parallax"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "slump",
+              "x": 0.38,
+              "expr": "skeptical",
+              "facing": "right"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.24,
+            "pan_x": -0.08
+          },
+          "actions": [
+            {
+              "at": 0.08,
+              "actor": "m",
+              "do": "walk",
+              "x": 0.58,
+              "dur": 2.8
+            }
+          ]
+        },
+        {
+          "at": "bạn không dám",
+          "mode": "stage",
+          "stage": {
+            "kind": "closeup_warm"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "slump",
+              "x": 0.5,
+              "expr": "skeptical"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.06,
+            "pan_x": 0.015
+          },
+          "caption": {
+            "text": "Không dám nghỉ hay đổi việc",
+            "at": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "ex14",
+      "text": "Bạn tưởng mình đang nâng cấp cuộc sống, nhưng thiệt ra bạn vừa tự ký hợp đồng làm thuê cho chính hóa đơn của mình.",
+      "pause_after_s": 0.68,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "stage",
+          "stage": {
+            "kind": "room_night",
+            "tag": "HÓA ĐƠN ĐẾN HẠN"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "slump",
+              "x": 0.54,
+              "expr": "shocked",
+              "prop": "phone"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.24,
+            "pan_x": 0.08
+          }
+        },
+        {
+          "at": "nhưng thiệt ra",
+          "mode": "stage",
+          "stage": {
+            "kind": "closeup"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "stress",
+              "x": 0.5,
+              "expr": "shocked",
+              "prop": "card"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.25,
+            "pan_x": 0.04
+          },
+          "caption": {
+            "text": "Làm thuê cho chính hóa đơn",
+            "at": 0.08
+          },
+          "cut_sfx": "alert"
+        }
+      ]
+    },
+    {
+      "id": "ex15",
+      "text": "Vậy làm sao phá cái bẫy này mà không cần sống khổ sở như thời sinh viên?",
+      "pause_after_s": 0.58,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "stage",
+          "stage": {
+            "kind": "office_board",
+            "board_title": "CÁCH KHÓA VAN CHI TIÊU"
+          },
+          "actors": [
+            {
+              "id": "e",
+              "role": "expert",
+              "pose": "point",
+              "x": 0.58,
+              "expr": "happy",
+              "facing": "right",
+              "v": {
+                "x": 0.34
+              }
+            },
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "stand",
+              "x": 0.75,
+              "expr": "neutral",
+              "facing": "left",
+              "v": {
+                "x": 0.7
+              }
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.06,
+            "pan_x": 0.015
+          }
+        },
+        {
+          "at": "mà không cần",
+          "mode": "stage",
+          "stage": {
+            "kind": "closeup_warm"
+          },
+          "actors": [
+            {
+              "id": "e",
+              "role": "expert",
+              "pose": "talk",
+              "x": 0.5,
+              "expr": "happy"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.24,
+            "pan_x": -0.08
+          },
+          "caption": {
+            "text": "Phá bẫy không cần sống khổ",
+            "at": 0.08
+          }
+        }
+      ]
+    },
+    {
+      "id": "ex16",
+      "text": "Thay vì tiêu hết rồi cuối tháng còn dư mới cất, hãy khóa cứng hai mươi phần trăm ngay giây phút lương vừa chạm tài khoản.",
+      "pause_after_s": 0.65,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "stage",
+          "stage": {
+            "kind": "room_night",
+            "tag": "NGÀY LƯƠNG VỪA VỀ"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "point",
+              "x": 0.54,
+              "expr": "happy",
+              "prop": "phone"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.24,
+            "pan_x": 0.08
+          }
+        },
+        {
+          "at": "hai mươi phần trăm",
+          "mode": "chart",
+          "cut_sfx": "whoosh",
+          "chart": {
+            "kind": "split_verdict",
+            "title": "Hai cách xài lương 30 triệu",
+            "a": {
+              "tag": "CÁCH CŨ · TIÊU TRƯỚC",
+              "big": "Cuối tháng: 0 đ",
+              "sub": "Chi tiêu tự phình hết số dư"
+            },
+            "b": {
+              "tag": "TÁCH NGAY KHI LƯƠNG VỀ",
+              "big": "Giữ chắc 6 triệu",
+              "sub": "Sống thoải mái với 24 triệu"
+            },
+            "b_at": 0.24,
+            "stamp_at": 0.52
+          }
+        }
+      ]
+    },
+    {
+      "id": "ex17",
+      "text": "Và mỗi lần được tăng lương thêm mười triệu, chỉ cho phép mức sống tăng tối đa năm triệu, nửa còn lại chảy thẳng vào quỹ tự do.",
+      "pause_after_s": 0.65,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "stage",
+          "stage": {
+            "kind": "street_parallax"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "stand",
+              "x": 0.34,
+              "expr": "happy",
+              "facing": "right"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.24,
+            "pan_x": 0.08
+          },
+          "actions": [
+            {
+              "at": 0.08,
+              "actor": "m",
+              "do": "walk",
+              "x": 0.62,
+              "dur": 2.8
+            }
+          ]
+        },
+        {
+          "at": "chỉ cho phép",
+          "mode": "stage",
+          "stage": {
+            "kind": "cafe_table",
+            "sign": "NỬA TĂNG THÊM VÀO QUỸ TỰ DO"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "victory",
+              "x": 0.35,
+              "expr": "happy",
+              "facing": "right",
+              "v": {
+                "x": 0.28
+              }
+            },
+            {
+              "id": "e",
+              "role": "expert",
+              "pose": "talk",
+              "x": 0.65,
+              "expr": "happy",
+              "facing": "left",
+              "v": {
+                "x": 0.72
+              }
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.24,
+            "pan_x": -0.08
+          },
+          "cut_sfx": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ex18",
+      "text": "Giàu thiệt không đo bằng con số người ngoài nhìn thấy trên bảng lương, mà đo bằng số tháng bạn sống thảnh thơi nếu ngày mai ngừng làm việc.",
+      "pause_after_s": 0.95,
+      "scenes": [
+        {
+          "at": 0,
+          "mode": "stage",
+          "stage": {
+            "kind": "closeup_warm"
+          },
+          "actors": [
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "talk",
+              "x": 0.5,
+              "expr": "happy"
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.06,
+            "pan_x": 0.015
+          },
+          "caption": {
+            "text": "Thước đo giàu thiệt sự",
+            "at": 0.08
+          }
+        },
+        {
+          "at": "mà đo bằng",
+          "mode": "stage",
+          "stage": {
+            "kind": "office_board",
+            "board_title": "THƯỚC ĐO GIÀU THIỆT"
+          },
+          "actors": [
+            {
+              "id": "e",
+              "role": "expert",
+              "pose": "stand",
+              "x": 0.56,
+              "expr": "happy",
+              "facing": "right",
+              "v": {
+                "x": 0.32
+              }
+            },
+            {
+              "id": "m",
+              "role": "main",
+              "pose": "victory",
+              "x": 0.73,
+              "expr": "happy",
+              "v": {
+                "x": 0.68
+              }
+            }
+          ],
+          "camera": {
+            "from": 1.0,
+            "to": 1.18,
+            "pan_x": 0.045,
+            "cy": 0.64
+          },
+          "caption": {
+            "text": "Đo bằng số tháng sống thảnh thơi",
+            "at": 0.08
+          },
+          "cut_sfx": "pop"
+        }
+      ]
+    }
+  ],
+  "edge_voice": "vi-VN-NamMinhNeural"
+}
