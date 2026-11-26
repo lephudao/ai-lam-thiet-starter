@@ -8,15 +8,13 @@ Measured target from style A: music under ~92% of the film, ~13 SFX per minute, 
 from __future__ import annotations
 
 import subprocess
-import sys
 from pathlib import Path
 
 import numpy as np
 
-try:  # studio: shared SFX bank + sample rate of the TTS pipeline
-    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "faceless_5_models_demo"))
-    from build_5_models_demo import SFX_BANK  # noqa: E402
-    from tts_router import TARGET_SR  # noqa: E402
+try:  # studio: the engine's synthesised SFX bank (templates/sfx_synth.py, same sample rate as the TTS pipeline)
+    from sfx_synth import SR as TARGET_SR, make_sfx_bank  # noqa: E402
+    SFX_BANK = make_sfx_bank()
 except ImportError:  # starter kit: same sounds, synthesised by engine/sfx_bank.py
     from sfx_bank import SR as TARGET_SR, sfx_bank  # noqa: E402
     SFX_BANK = sfx_bank()

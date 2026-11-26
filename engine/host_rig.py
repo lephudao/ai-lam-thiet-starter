@@ -65,7 +65,8 @@ def _frame() -> str:
     )
 
 
-def build_lip_sync_rig_svg(initial_expr: str = "neutral", initial_pose: str = "idle") -> str:
+def build_lip_sync_rig_svg(initial_expr: str = "neutral", initial_pose: str = "idle", arms: str = "static") -> str:
+    """Robot host SVG. `arms` mirrors the studio signature; the robot only has static arm drawings."""
     def layer(part: str, content: str, visible: bool) -> str:
         hidden = "" if visible else ' display="none"'
         return f'<g data-part="{part}"{hidden}>{content}</g>'

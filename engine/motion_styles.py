@@ -4,20 +4,41 @@
 
 from __future__ import annotations
 
+from shorts_safe_area import safe_box
 from motion_kit import BORDER, CARD, COBALT, GREEN, MUTED, NAVY, RED, WHITE, YELLOW
 
 MONO = "Menlo, 'SF Mono', Consolas, monospace"
 
 
+TALL_SAFE_INSET = 16  # px inside the Shorts safe area: the 3.5 % push-in grows a ~850 px stage by ~15 px a side
+TALL_TOP_BAND = 66  # brand + step pills row (~48 px) and a gap above the 9:16 stage
+# Burned-in Shorts captions: a band between the stage and the host's hair tuft (its path, control points included, reaches y 1135). The host does
+# not move: lowered, its talking mouth (rig y 456-474) would sit under the Shorts title at y > 1574. Two lines of
+# 44 px type fit in 130 px.
+TALL_CAPTION_TOP, TALL_CAPTION_H = 1004, 130
+
+
 def motion_css(width: int, height: int) -> str:
-    return _base_css(width, height) + (_TALL_CSS if height > width else "")
+    return _base_css(width, height) + (_tall_css(width, height) if height > width else "")
 
 
-# 9:16 stage is ~980 px wide: scale the display type down so headlines wrap instead of clipping.
-_TALL_CSS = """
-    .kin-xl .kin-line { font-size: 96px; } .kin-l .kin-line { font-size: 76px; } .kin-m .kin-line { font-size: 60px; }
-    .kin-big { font-size: 200px; } .chap-title { font-size: 84px; } .bign-num { font-size: 150px; }
-    .bign { flex-direction: column; gap: 20px; text-align: center; } .kpi-row, .demo3 { flex-direction: column; }
+def _tall_css(width: int, height: int) -> str:
+    """9:16 overrides: smaller display type for the ~850 px stage, corner labels inside the Shorts safe area.
+
+    The brand (left) and the step pills (right) share one row at the top of the safe area; at 24/22 px they
+    measure ~210 + ~535 px, which fits the ~820 px between the insets (16:9 keeps 28 px in both corners).
+    """
+    sx0, sy0, sx1, _sy1 = safe_box(width, height, inset=TALL_SAFE_INSET)
+    return f"""
+    .kin-xl .kin-line {{ font-size: 96px; }} .kin-l .kin-line {{ font-size: 76px; }} .kin-m .kin-line {{ font-size: 60px; }}
+    .kin-big {{ font-size: 200px; }} .chap-title {{ font-size: 84px; }} .bign-num {{ font-size: 150px; }}
+    .bign {{ flex-direction: column; gap: 20px; text-align: center; }} .kpi-row, .demo3 {{ flex-direction: column; }}
+    .brand {{ left: {sx0}px; right: auto; top: {sy0}px; font-size: 24px; }}
+    #steps {{ left: auto; right: {width - sx1}px; top: {sy0}px; }} .step {{ font-size: 22px; padding: 6px 14px; }}
+    .scap {{ position: absolute; left: {sx0}px; width: {sx1 - sx0}px; top: {TALL_CAPTION_TOP}px; height: {TALL_CAPTION_H}px;
+      z-index: 28; display: none; align-items: flex-end; justify-content: center; text-align: center; }}
+    .scap span {{ background: rgba(17,20,39,.86); color: #FFFFFF; font-size: 44px; font-weight: 800; line-height: 1.25;
+      padding: 6px 18px; border-radius: 14px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }}
 """
 
 

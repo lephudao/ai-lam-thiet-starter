@@ -22,9 +22,10 @@ python3 --version
 ```
 (Windows gõ `python --version`.) Thấy `Python 3.10` trở lên là được.
 
-## 2. Node.js (18 trở lên)
+## 2. Node.js (22 trở lên)
 
-Vào https://nodejs.org → tải bản **LTS** → mở file → Next tới hết (cả macOS và Windows).
+Vào https://nodejs.org → tải bản **LTS** (22 trở lên) → mở file → Next tới hết (cả macOS và Windows).
+Máy đang có Node 18 hoặc 20 thì cài đè bản mới: HyperFrames (máy dựng hình) cần Node 22.
 
 Kiểm tra:
 ```
@@ -56,17 +57,22 @@ Tải ở https://www.google.com/chrome và cài như bình thường. HyperFram
 
 Claude Code đọc README, tự chạy lệnh, tự sửa lỗi; bạn chỉ cần nói bằng tiếng Việt. Cần tài khoản Claude (gói trả phí Pro trở lên, hoặc tài khoản API).
 
-Cài (sau khi đã có Node.js):
+Cài bằng bộ cài chính thức (theo https://code.claude.com/docs/en/setup):
 ```
-npm install -g @anthropic-ai/claude-code
+# macOS
+curl -fsSL https://claude.ai/install.sh | bash
+
+# Windows (PowerShell)
+irm https://claude.ai/install.ps1 | iex
 ```
+Gói miễn phí của claude.ai không dùng được Claude Code. Windows nên cài thêm Git for Windows để Claude chạy lệnh bằng Git Bash.
 Kiểm tra: `claude --version`. Cách dùng: mở terminal trong thư mục bộ code, gõ `claude`, rồi dán câu lệnh mẫu trong README.md.
 
 > Ai dùng VS Code thì cài extension **Claude Code** trong VS Code cũng được, dùng y như vậy.
 
 **Nhờ Claude cài giùm luôn mấy bước trên:** sau khi có Claude Code, mở terminal, gõ `claude`, rồi dán:
 ```
-Máy mình là [macOS/Windows]. Kiểm tra giùm mình đã có Python 3.10+, Node.js 18+, FFmpeg và Google Chrome chưa. Thiếu cái nào thì cài giùm hoặc chỉ mình từng bước, xong chạy lệnh kiểm tra cho mình xem.
+Máy mình là [macOS/Windows]. Kiểm tra giùm mình đã có Python 3.10+, Node.js 22+, FFmpeg và Google Chrome chưa. Thiếu cái nào thì cài giùm hoặc chỉ mình từng bước, xong chạy lệnh kiểm tra cho mình xem.
 ```
 
 ## 6. (Chỉ tập 2, khi muốn tự đo phim) rea-video + yt-dlp

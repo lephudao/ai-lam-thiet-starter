@@ -5,9 +5,11 @@ Each scene = one <svg> stage (props + full-body actors from film_rig) inside a c
 plus HTML text cards. Scenes are toggled with tl.set(display) like motion_v2, and every action
 is a GSAP tween on one paused timeline, so HyperFrames can seek any frame deterministically.
 
-Coordinates are fractions of the stage (x, y in 0..1); sizes are multiplied by k = min(W, H) / 1080,
-so the same film.json renders 16:9 and 9:16. A scene may carry "v": {...} overrides (actors, props,
-text, camera) that apply only when height > width — the vertical cut is re-laid out, not cropped.
+Coordinates are fractions of the stage (x, y in 0..1), so the same film.json renders 16:9 and 9:16.
+16:9: x*W, y*H, sizes x1. 9:16 (see _Frame): y keeps the 16:9 proportions inside a band 1080*S tall
+centred in the frame and sizes are x S, so feet stay on the floor line and the cast fills a phone screen;
+x spreads around the centre by `xspread`. A scene may carry "v": {...} overrides (actors, props, text,
+camera) that apply only when height > width — the vertical cut is re-laid out, not cropped.
 
 Scene schema (all times relative to the scene start, seconds):
   {"id": "s01", "dur": 6.0, "in": "cut|fade", "bg": "#0B0B10",
@@ -29,16 +31,42 @@ from html import escape as esc
 
 import film_props as P
 from film_rig import ALERT_RED, cycle_js, expr_js, figure_svg, place_js, pose_js, prop_js
+from shorts_safe_area import safe_box
 
 TEXT_CSS = {
     "day": "left:{l}px;top:{t}px;font-size:{s}px;font-weight:800;letter-spacing:3px;color:#E8ECFF;",
-    "line": "left:0;right:0;top:{t}px;text-align:center;font-size:{s}px;font-weight:700;color:#FFFFFF;",
-    "whisper": "left:0;right:0;top:{t}px;text-align:center;font-size:{s}px;font-weight:900;color:" + ALERT_RED + ";",
-    "title": "left:0;right:0;top:{t}px;text-align:center;font-size:{s}px;font-weight:900;color:#FFFFFF;letter-spacing:4px;"
+    "line": "left:{lx}px;right:{rx}px;top:{t}px;text-align:center;font-size:{s}px;font-weight:700;color:#FFFFFF;",
+    "whisper": "left:{lx}px;right:{rx}px;top:{t}px;text-align:center;font-size:{s}px;font-weight:900;color:" + ALERT_RED + ";",
+    "title": "left:{lx}px;right:{rx}px;top:{t}px;text-align:center;font-size:{s}px;font-weight:900;color:#FFFFFF;letter-spacing:4px;"
              "text-decoration:underline;text-decoration-color:" + ALERT_RED + ";text-decoration-thickness:10px;text-underline-offset:22px;",
-    "sub": "left:0;right:0;top:{t}px;text-align:center;font-size:{s}px;font-weight:700;color:#C9CEE6;line-height:1.5;",
+    "sub": "left:{lx}px;right:{rx}px;top:{t}px;text-align:center;font-size:{s}px;font-weight:700;color:#C9CEE6;line-height:1.5;",
 }
 TEXT_SIZE = {"day": 34, "line": 46, "whisper": 54, "title": 118, "sub": 44}
+# 9:16 is watched full screen on a phone: small captions need a bigger boost than the 2-line title.
+TEXT_V_SCALE = {"day": 1.6, "line": 1.4, "whisper": 1.4, "title": 1.15, "sub": 1.35}
+V_DEFAULT = {"scale": 1.4, "xspread": 1.3}
+TEXT_SAFE_INSET = 16  # px inside the Shorts safe area for 9:16 captions, day labels and titles
+
+
+class _Frame:
+    """Stage fraction -> pixel mapping. 16:9 is a plain stretch; 9:16 lays a scaled 16:9-proportioned band
+    (height 1080*S) across the middle of the tall frame. Stretching y to 1920 px while sizes stay 1080-based
+    would float every actor above the floor line (feet sit a fixed pixel offset below the actor's y)."""
+
+    def __init__(self, W: int, H: int, v: dict):
+        self.W, self.H, self.vertical = W, H, H > W
+        if self.vertical:
+            self.k, self.xs = float(v["scale"]), float(v["xspread"])
+            self.oy = (H - 1080 * self.k) / 2
+        else:
+            self.k, self.xs, self.oy = 1.0, 1.0, 0.0
+
+    def x(self, fx: float) -> float:
+        return fx * self.W if not self.vertical else self.W / 2 + (fx - .5) * self.W * self.xs
+
+    def y(self, fy: float) -> float:
+        return fy * self.H if not self.vertical else self.oy + fy * 1080 * self.k
+
 
 
 def _rich(text: str) -> str:
@@ -51,8 +79,9 @@ def _v(obj: dict, vertical: bool) -> dict:
     return {**obj, **obj.get("v", {})} if vertical else obj
 
 
-def _prop_svg(pid: str, p: dict, W: int, H: int, k: float) -> str:
-    x, y, s = p.get("x", .5) * W, p.get("y", .5) * H, p.get("scale", 1) * k
+def _prop_svg(pid: str, p: dict, F: _Frame) -> str:
+    W, H, k = F.W, F.H, F.k
+    x, y, s = F.x(p.get("x", .5)), F.y(p.get("y", .5)), p.get("scale", 1) * k
     t = p["type"]
     if t == "floor":
         return P.floor(pid, y, W)
@@ -114,8 +143,10 @@ def _cam(cx: float, cy: float, z: float) -> str:
 
 
 def build_film_html(film: dict, W: int, H: int) -> tuple[str, list[tuple[float, str]]]:
-    vertical, k = H > W, min(W, H) / 1080
+    vertical = H > W
     look = film.get("look", {})
+    F = _Frame(W, H, {**V_DEFAULT, **film.get("vertical", {})})
+    k = F.k
     drift = float(look.get("drift", 0))
     pooled = bool(look.get("pool"))
     scenes_html, js, events = [], [], []
@@ -124,23 +155,28 @@ def build_film_html(film: dict, W: int, H: int) -> tuple[str, list[tuple[float, 
         sc = _v(raw, vertical)
         sid, dur = sc["id"], float(sc["dur"])
         cam = _v(sc.get("camera", {"from": 1.0, "to": 1.0 + drift}), vertical)
-        cx, cy = cam.get("cx", .5) * W, cam.get("cy", .5) * H
-        props = "".join(_prop_svg(f"{sid}-{p.get('id', p['type'] + str(i))}", _v(p, vertical), W, H, k)
+        cx, cy = F.x(cam.get("cx", .5)), F.y(cam.get("cy", .5))
+        props = "".join(_prop_svg(f"{sid}-{p.get('id', p['type'] + str(i))}", _v(p, vertical), F)
                         for i, p in enumerate(sc.get("props", [])))
         state: dict[str, list[float]] = {}
         actors = ""
         for a in sc.get("actors", []):
             a = _v(a, vertical)
             fid = f"{sid}-{a['id']}"
-            state[a["id"]] = [a.get("x", .5) * W, a.get("y", .7) * H, a.get("scale", 1) * k, a.get("rot", 0)]
+            state[a["id"]] = [F.x(a.get("x", .5)), F.y(a.get("y", .7)), a.get("scale", 1) * k, a.get("rot", 0)]
             actors += figure_svg(fid, a.get("pose", "stand"), *state[a["id"]], expr=a.get("expr", "neutral"),
                                  shadow=a.get("shadow", False), prop=a.get("prop", ""), facing=_facing(a, sc))
         texts = ""
         for i, tx in enumerate(sc.get("text", [])):
             tx = _v(tx, vertical)
             style = tx.get("style", "line")
-            size = round(tx.get("size", TEXT_SIZE[style]) * k)
-            css = TEXT_CSS[style].format(l=round(tx.get("x", .045) * W), t=round(tx.get("y", .07 if style == "day" else .14) * H), s=size)
+            size = round(tx.get("size", TEXT_SIZE[style]) * (TEXT_V_SCALE[style] if vertical else 1))
+            left, top = round(tx.get("x", .045) * W), round(tx.get("y", .07 if style == "day" else .14) * H)
+            lx = rx = 0
+            if vertical:  # Shorts: keep every caption out from under the player UI (shorts_safe_area.py)
+                sx0, sy0, sx1, _sy1 = safe_box(W, H, inset=TEXT_SAFE_INSET)
+                left, top, lx, rx = max(left, sx0), max(top, sy0), sx0, W - sx1
+            css = TEXT_CSS[style].format(l=left, t=top, s=size, lx=lx, rx=rx)
             texts += f'<div id="{sid}-tx{i}" class="ftext" style="{css}">{_rich(tx["text"])}</div>'
             ta = t0 + float(tx.get("t", 0))
             js.append(f'tl.fromTo("#{sid}-tx{i}", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "power2.out", immediateRender: false }}, {ta:.3f});')
@@ -173,7 +209,8 @@ def build_film_html(film: dict, W: int, H: int) -> tuple[str, list[tuple[float, 
                 js.append(pose_js(fid, act["pose"], ta, d, act.get("ease", "power2.inOut")))
             elif do in ("move", "walk", "run"):
                 s = state[act["actor"]]
-                s[:] = [act.get("x", s[0] / W) * W, act.get("y", s[1] / H) * H, act.get("scale", s[2] / k) * k, act.get("rot", s[3])]
+                s[:] = [F.x(act["x"]) if "x" in act else s[0], F.y(act["y"]) if "y" in act else s[1],
+                        act["scale"] * k if "scale" in act else s[2], act.get("rot", s[3])]
                 js.append(place_js(fid, *s, ta, d, act.get("ease", "none" if do != "move" else "power2.inOut")))
                 if do != "move":
                     a_, b_ = ("walkA", "walkB") if do == "walk" else ("runA", "runB")

@@ -16,18 +16,19 @@ Beat fields (coordinates are fractions 0..1 of the recorded frame, `at` is a fra
      "zooms": [{"at": 0.35, "x": 0.25, "y": 0.7, "scale": 1.9, "hold": 1.5}],
      "marks": [{"at": 0.4, "x": 0.1, "y": 0.62, "w": 0.5, "h": 0.1, "text": "lệnh render"}]}
 `redact` is in source-frame coordinates (applied before `crop`); zooms/marks are in cropped-frame coordinates.
+Marks (line style, `until`, and the layout check that stops overlapping labels) live in screenrec_marks.py.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
-import re
 import shutil
 import subprocess
 from pathlib import Path
 
 from motion_kit import NAVY, YELLOW, esc, window_bar
+from screenrec_marks import check_mark_layout, marks_html, marks_js
 
 REC_DIR = "assets/rec"
 LEAD_IN_S = 0.3  # zoom/slide transitions reveal the next scene up to ~0.22 s early: start the clip before t0
@@ -160,14 +161,10 @@ def screenrec(bid: str, b: dict, ctx: dict) -> tuple[str, str]:
     win_w = int(min(sw, (sh - BAR_H) * aspect))  # sized to the stage, never scaled down: chrome text stays >= 28px
     view_h = round(win_w / aspect)
     speed = f'<div class="rec-speed">⏩ x{rate:.1f}</div>' if rate >= 1.5 else ""
-    marks = ""
-    for i, m in enumerate(b.get("marks", [])):
-        plain = re.sub(r"\[\[|\]\]|\{\{|\}\}", "", m.get("text", ""))  # yellow pill: highlight markers would vanish
-        label = f"<span>{esc(plain)}</span>" if plain else ""
-        cls = "rec-mark line" if m.get("style") == "line" else "rec-mark"
-        lx = f'--lx:{float(m.get("lx", 0.3)) * 100:.0f}%;' if m.get("style") == "line" else ""  # label spot inside the bar
-        marks += (f'<div id="{bid}-m{i}" class="{cls}" style="{lx}left:{m["x"] * 100:.2f}%;top:{m["y"] * 100:.2f}%;'
-                  f'width:{m["w"] * 100:.2f}%;height:{m["h"] * 100:.2f}%">{label}</div>')
+    problems = check_mark_layout(b["shot"]["id"], b.get("marks", []), win_w, view_h)
+    if problems:
+        raise ValueError("screenrec marks would put unreadable text on screen:\n  " + "\n  ".join(problems))
+    marks = marks_html(bid, b.get("marks", []))
     body = f"""
     <div class="win rec-win" style="width:{win_w}px">
       {window_bar(b.get('title', 'Quay màn hình'))}
@@ -189,11 +186,7 @@ def screenrec(bid: str, b: dict, ctx: dict) -> tuple[str, str]:
         if z.get("hold") is not None:  # no hold = stay zoomed until the beat ends
             js += f'tl.to("#{bid}-z", {{ scale: 1, duration: 0.45, ease: "power2.inOut" }}, {ta + 0.5 + float(z["hold"]):.3f});'
         ctx["events"].append((ta, "whoosh"))
-    for i, m in enumerate(b.get("marks", [])):
-        ta = t0 + dur * float(m.get("at", 0.4))
-        js += (f'tl.fromTo("#{bid}-m{i}", {{ opacity: 0, scale: 1.25 }}, {{ opacity: 1, scale: 1, duration: 0.3, '
-               f'ease: "back.out(2)", immediateRender: false }}, {ta:.3f});')
-        ctx["events"].append((ta, "pop"))
+    js += marks_js(bid, b.get("marks", []), t0, dur, ctx["events"])
     return body, js
 
 

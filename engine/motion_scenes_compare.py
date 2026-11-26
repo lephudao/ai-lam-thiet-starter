@@ -35,6 +35,10 @@ COMPARE_CSS = f"""
     .film-full video {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }}
     .film-tag {{ position: absolute; left: 36px; bottom: 36px; font-size: 40px; font-weight: 900; color: {NAVY};
       background: {YELLOW}; padding: 8px 22px; border-radius: 12px; }}
+    @media (max-aspect-ratio: 1/1) {{
+      .film-full {{ inset: 340px 135px 520px 70px; border-radius: 18px; overflow: hidden; border: 4px solid #2B3270; }}
+      .film-tag {{ left: 16px; bottom: 16px; font-size: 26px; padding: 5px 14px; }}
+    }}
 """
 
 

@@ -11,13 +11,16 @@ from __future__ import annotations
 
 from typing import Any
 
+from asr_words import phrase_time
+from host_arm_rig import POSES as ARM_POSES, pose_js
 from host_rig import build_lip_sync_rig_svg
 from motion_kit import esc, rich
 from motion_scenes_compare import COMPARE_CSS, COMPARE_SCENES
 from motion_scenes_footage import FOOTAGE_CSS, FOOTAGE_SCENES
 from motion_scenes_graphic import GRAPHIC_SCENES
 from motion_scenes_screen import SCREEN_SCENES
-from motion_styles import motion_css
+from motion_styles import TALL_CAPTION_TOP, TALL_SAFE_INSET, TALL_TOP_BAND, motion_css
+from shorts_safe_area import safe_box
 
 SCENES = {**SCREEN_SCENES, **GRAPHIC_SCENES, **FOOTAGE_SCENES, **COMPARE_SCENES}
 ALL_MOUTHS = ("v0", "v1", "v2")
@@ -32,16 +35,31 @@ STEP_LABELS = ["1 KHÓA TIẾNG", "2 SỬA SỐNG", "3 GIỮ NHỊP"]
 MIN_BEAT_S = 1.1
 
 
-def _layout(width: int, height: int) -> dict[str, dict[str, Any]]:
-    """Host box + content stage + speech-bubble anchor for each staging preset."""
+def _layout(width: int, height: int, captions: bool = False) -> dict[str, dict[str, Any]]:
+    """Host box + content stage + speech-bubble anchor for each staging preset.
+
+    captions=True (9:16 with burned-in Shorts captions) ends every stage above the caption band, keeps speech
+    bubbles below it and gives "center" the standard big host (the larger centre host's head reaches the band).
+    """
     if height > width:  # 9:16
-        small = {"left": 620, "top": height - 453, "w": 420, "h": 473}
+        # Stacked layout: content fills the top half, a big host stands in the bottom half. A small host
+        # docked in a corner (the 16:9 habit) leaves the middle of a phone screen empty and reads unbalanced.
+        # "right"/"left" only nudge the host off-centre so position changes still give a visible cut.
+        # Stages and bubbles stay inside the Shorts safe area (shorts_safe_area.py), inset so the slow push-in on
+        # every beat cannot carry text under the player UI; the brand/step row sits above the stage.
+        sx0, sy0, sx1, sy1 = safe_box(width, height, inset=TALL_SAFE_INSET)
+        top = sy0 + TALL_TOP_BAND
+        big = {"top": height - 800, "w": 760, "h": 855}
+        floor = TALL_CAPTION_TOP - 10 if captions else None  # stages stop above the caption band
+        stacked = (sx0, top, sx1, floor or 1110)
+        bub = (1150, 1150, 1150) if captions else (1150, 1110, 1040)
+        center_host = {**big, "left": 160} if captions else {"left": 120, "top": height - 900, "w": 840, "h": 945}
         return {
-            "right": {"host": small, "stage": (50, 170, 1030, 1400), "bubble": "right:60px;top:1330px"},
-            "corner": {"host": small, "stage": (50, 170, 1030, 1400), "bubble": "right:60px;top:1330px"},
-            "left": {"host": {**small, "left": 40}, "stage": (50, 170, 1030, 1400), "bubble": "left:60px;top:1330px"},
-            "center": {"host": {"left": 220, "top": height - 690, "w": 640, "h": 720}, "stage": (50, 170, 1030, 1180), "bubble": "left:120px;top:1150px"},
-            "none": {"host": None, "stage": (50, 170, 1030, 1760), "bubble": ""},
+            "right": {"host": {**big, "left": 250}, "stage": stacked, "bubble": f"left:{sx0}px;top:{bub[0]}px"},
+            "corner": {"host": {**big, "left": 160}, "stage": stacked, "bubble": f"left:{sx0}px;top:{bub[1]}px"},
+            "left": {"host": {**big, "left": 70}, "stage": stacked, "bubble": f"right:{width - sx1}px;top:{bub[0]}px"},
+            "center": {"host": center_host, "stage": (sx0, top, sx1, floor or 1010), "bubble": f"left:{sx0}px;top:{bub[2]}px"},
+            "none": {"host": None, "stage": (sx0, top, sx1, floor or sy1), "bubble": ""},
             "full": {"host": None, "stage": (0, 0, width, height), "bubble": ""},
         }
     return {
@@ -55,7 +73,11 @@ def _layout(width: int, height: int) -> dict[str, dict[str, Any]]:
 
 
 def _anchor_time(shot: dict, at: Any) -> float:
-    """Relative seconds for a beat anchor: number = seconds, text = phrase position in the voice line."""
+    """Relative seconds for a beat anchor: number = seconds, text = when the phrase is heard in the voice line.
+
+    With whisper word timings (shot["asr_words"], see asr_words.py) the beat starts on the heard word;
+    without them, or when the phrase cannot be timed, it falls back to the phrase's character position.
+    """
     if at in (None, 0, "0"):
         return 0.0
     if isinstance(at, (int, float)):
@@ -64,6 +86,10 @@ def _anchor_time(shot: dict, at: Any) -> float:
     idx = text.find(at)
     if idx < 0:
         raise ValueError(f"{shot['id']}: anchor phrase not found in text: {at!r}")
+    if shot.get("asr_words"):
+        heard = phrase_time(text, shot["asr_words"], at)
+        if heard is not None:
+            return heard
     return shot.get("voice_lead", 0.08) + shot["voice_dur"] * idx / max(1, len(text))
 
 
@@ -124,34 +150,60 @@ def _transition_js(cur: str, prev: str, t: float, kind: str, color: str) -> str:
     )
 
 
-def _host_js(beat: dict, prev_host: dict | None, lay: dict, t: float) -> str:
-    """Move / restyle the single host rig for this beat (snap on the cut, then a small hop)."""
+def _resolve_jointed_arm(arm: str, pos: str, tall: bool = False) -> str:
+    """Aim `point` toward the actual content region (`point_tall` on 9:16, `point_corner` from bottom corner)."""
+    if arm != "point":
+        return arm
+    if tall:
+        return "point_tall"
+    return "point_corner" if pos == "corner" else "point"
+
+
+def _host_js(beat: dict, prev_host: dict | None, lay: dict, t: float, host_arms: str = "static",
+             tall: bool = False) -> str:
+    """Move / restyle the single host rig for this beat (snap on the cut, then a small hop).
+
+    Jointed arms (host_arm_rig) move to the new pose over ~0.4 s instead of swapping drawings on the cut.
+    """
     h = beat["host"]
     box = lay[h["pos"]]["host"]
     js = ""
+    for part, key in (("face", "face"), ("arm", "arm")):
+        old = prev_host.get(key) if prev_host else None
+        if key == "arm" and host_arms == "jointed":
+            if h[key] not in ARM_POSES:
+                raise ValueError(f"{beat['shot']['id']}: jointed arms have no pose {h[key]!r} ({sorted(ARM_POSES)})")
+            new_arm = _resolve_jointed_arm(h[key], h["pos"], tall=tall)
+            old_arm = _resolve_jointed_arm(old, prev_host.get("pos", ""), tall=tall) if old and prev_host else None
+            if old_arm != new_arm:
+                js += pose_js("#thiet", old_arm, new_arm, t, hold_s=float(beat.get("dur", 0.0)))
+            continue
+        if old != h[key]:
+            if old:
+                js += f'tl.set("#thiet [data-part=\\"{part}-{old}\\"]", {{ display: "none" }}, {t:.3f});'
+            js += f'tl.set("#thiet [data-part=\\"{part}-{h[key]}\\"]", {{ display: "inline" }}, {t:.3f});'
     if box is None:
-        return f'tl.set("#thiet", {{ display: "none" }}, {t:.3f});'
+        return js + f'tl.set("#thiet", {{ display: "none" }}, {t:.3f});'
     if prev_host is None or prev_host["pos"] != h["pos"]:
         flip = -1 if h["pos"] in ("right", "corner") else 1
         js += (
             f'tl.set("#thiet", {{ display: "block", left: {box["left"]}, top: {box["top"]}, width: {box["w"]}, height: {box["h"]} }}, {t:.3f});'
             f'tl.set("#thiet-flip", {{ scaleX: {flip} }}, {t:.3f});'
-            f'tl.fromTo("#thiet", {{ y: 90 }}, {{ y: 0, duration: 0.36, ease: "back.out(1.8)", immediateRender: false }}, {t:.3f});'
+            f'tl.fromTo("#thiet", {{ y: 72 }}, {{ y: 0, duration: 0.34, ease: "power3.out", immediateRender: false }}, {t:.3f});'
         )
-    for part, key in (("face", "face"), ("arm", "arm")):
-        old = prev_host.get(key) if prev_host else None
-        if old != h[key]:
-            if old:
-                js += f'tl.set("#thiet [data-part=\\"{part}-{old}\\"]", {{ display: "none" }}, {t:.3f});'
-            js += f'tl.set("#thiet [data-part=\\"{part}-{h[key]}\\"]", {{ display: "inline" }}, {t:.3f});'
     return js
 
 
 def build_motion_html(shots: list[dict], width: int, height: int, title: str = "AI Làm Thiệt",
-                      brand: str = "AI LÀM THIỆT") -> tuple[str, list[tuple[float, str]]]:
-    """Return (index.html, sfx events) for the whole episode."""
+                      brand: str = "AI LÀM THIỆT", host_arms: str = "static",
+                      captions: list[tuple[float, float, str]] | None = None) -> tuple[str, list[tuple[float, str]]]:
+    """Return (index.html, sfx events) for the whole episode.
+
+    captions: [(t0, t1, text)] burned into a 9:16 Shorts (ignored for 16:9, which ships its captions as .srt only).
+    """
     beats = plan_beats(shots)
-    lay = _layout(width, height)
+    captions = captions if height > width else None
+    lay = _layout(width, height, captions=bool(captions))
     total = round(sum(float(s["duration"]) for s in shots), 3)
     mini_host = build_lip_sync_rig_svg(initial_expr="happy", initial_pose="idle")
     events: list[tuple[float, str]] = []
@@ -192,7 +244,7 @@ def build_motion_html(shots: list[dict], width: int, height: int, title: str = "
             js.append(_transition_js(bid, f"b{n - 1:03d}", t, beat["tr"], WIPE_COLORS.get(beat.get("wipe", "yellow"), "#FFC83D")))
             if beat["tr"] in TRANSITION_SFX:
                 events.append((t - (0.2 if beat["tr"] != "cut" else 0.0), TRANSITION_SFX[beat["tr"]]))
-        js.append(_host_js(beat, prev_host, lay, t))
+        js.append(_host_js(beat, prev_host, lay, t, host_arms, tall=height > width))
         if h.get("face_at"):
             rel, face = h["face_at"]
             ta = t + beat["dur"] * float(rel)
@@ -226,10 +278,13 @@ def build_motion_html(shots: list[dict], width: int, height: int, title: str = "
         js.append(f'tl.set("#thiet [data-part=\\"face-blink\\"]", {{ display: "inline" }}, {tb:.3f});'
                   f'tl.set("#thiet [data-part=\\"face-blink\\"]", {{ display: "none" }}, {tb + 0.14:.3f});')
         tb += 3.4
+    for i, (c0, c1, _text) in enumerate(captions or []):  # one cue on screen at a time, on the spoken words
+        js.append(f'tl.set("#sc{i}", {{ display: "flex" }}, {c0:.3f});tl.set("#sc{i}", {{ display: "none" }}, {c1:.3f});')
     js.append(f'tl.to("#thiet-bob", {{ y: -8, duration: 1.4, repeat: {max(1, int(total / 2.8))}, yoyo: true, ease: "sine.inOut" }}, 0.05);')
 
     brand_head, _, brand_tail = brand.rpartition(" ")  # last word of the corner logo is highlighted
     first = beats[0]["host"]
+    init_arm = _resolve_jointed_arm(first["arm"], first["pos"], tall=height > width) if host_arms == "jointed" else first["arm"]
     box0 = lay[first["pos"]]["host"] or {"left": -999, "top": 0, "w": 10, "h": 10}
     steps = "".join(f'<div id="st{k}" class="step">{esc(lbl)}</div>' for k, lbl in enumerate(STEP_LABELS, 1))
     html = f"""<!DOCTYPE html>
@@ -246,9 +301,10 @@ def build_motion_html(shots: list[dict], width: int, height: int, title: str = "
     <div id="main-stage">
       {"".join(scenes)}
       <div id="thiet" data-layout-ignore style="left:{box0['left']}px;top:{box0['top']}px;width:{box0['w']}px;height:{box0['h']}px;{'' if lay[first['pos']]['host'] else 'display:none'}">
-        <div id="thiet-flip"><div id="thiet-bob">{build_lip_sync_rig_svg(initial_expr=first['face'], initial_pose=first['arm'])}</div></div></div>
+        <div id="thiet-flip"><div id="thiet-bob">{build_lip_sync_rig_svg(initial_expr=first['face'], initial_pose=init_arm, arms=host_arms)}</div></div></div>
       <div id="steps">{steps}</div>
       <div class="brand">{esc(brand_head)}&nbsp;<span>{esc(brand_tail)}</span></div>
+      {"".join(f'<div id="sc{i}" class="scap"><span>{esc(text)}</span></div>' for i, (_a, _b, text) in enumerate(captions or []))}
       <div id="wipe" data-layout-ignore></div>
     </div>
   </div>
