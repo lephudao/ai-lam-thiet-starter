@@ -16,22 +16,25 @@ from host_arm_rig import POSES as ARM_POSES, pose_js
 from host_rig import build_lip_sync_rig_svg
 from motion_kit import esc, rich
 from motion_scenes_compare import COMPARE_CSS, COMPARE_SCENES
+from motion_scenes_course import COURSE_CSS, COURSE_SCENES
 from motion_scenes_footage import FOOTAGE_CSS, FOOTAGE_SCENES
 from motion_scenes_graphic import GRAPHIC_SCENES
 from motion_scenes_screen import SCREEN_SCENES
+from motion_scenes_termcast import TERMCAST_SCENE_CSS, TERMCAST_SCENES
 from motion_styles import TALL_CAPTION_TOP, TALL_SAFE_INSET, TALL_TOP_BAND, motion_css
 from shorts_safe_area import safe_box
 
-SCENES = {**SCREEN_SCENES, **GRAPHIC_SCENES, **FOOTAGE_SCENES, **COMPARE_SCENES}
+SCENES = {**SCREEN_SCENES, **GRAPHIC_SCENES, **FOOTAGE_SCENES, **COMPARE_SCENES, **TERMCAST_SCENES, **COURSE_SCENES}
 ALL_MOUTHS = ("v0", "v1", "v2")
 SCREEN_TYPES = set(SCREEN_SCENES)
 DEFAULT_HOST_POS = {
     "kinetic": "right", "chapter": "none", "big_number": "left", "flow": "none", "checklist": "right",
     "kpi": "none", "retention": "corner", "demo3": "none", "compare": "none", "film": "full",
+    "layer_map": "right", "quiz": "corner", "do_step": "corner",
 }
 TRANSITION_SFX = {"cut": "tick", "wipe": "whoosh", "zoom": "whoosh", "slide": "whoosh"}  # "none": silent continuation
 WIPE_COLORS = {"yellow": "#FFC83D", "cobalt": "#2D5BFF", "red": "#FF5C77", "navy": "#111427"}
-STEP_LABELS = ["1 KHÓA TIẾNG", "2 SỬA SỐNG", "3 GIỮ NHỊP"]
+STEP_LABELS = ["1 KHÓA TIẾNG", "2 SỬA SỐNG", "3 GIỮ NHỊP"]  # default progress pills; episode.json "progress_labels" overrides
 MIN_BEAT_S = 1.1
 
 
@@ -112,7 +115,7 @@ def plan_beats(shots: list[dict]) -> list[dict]:
                     "arm": shot.get("pose", "idle")}
             host.update(b.get("host", {}))
             beat["host"] = host
-            beat.setdefault("bg", shot.get("bg", "ink" if b["type"] in ("terminal", "code_edit", "screenrec", "film") else "navy"))
+            beat.setdefault("bg", shot.get("bg", "ink" if b["type"] in ("terminal", "code_edit", "screenrec", "termcast", "film") else "navy"))
             beat.setdefault("tr", "cut")
             beat["progress"] = b.get("progress", shot.get("progress"))
             beats.append(beat)
@@ -196,11 +199,14 @@ def _host_js(beat: dict, prev_host: dict | None, lay: dict, t: float, host_arms:
 
 def build_motion_html(shots: list[dict], width: int, height: int, title: str = "AI Làm Thiệt",
                       brand: str = "AI LÀM THIỆT", host_arms: str = "static",
-                      captions: list[tuple[float, float, str]] | None = None) -> tuple[str, list[tuple[float, str]]]:
+                      captions: list[tuple[float, float, str]] | None = None,
+                      progress_labels: list[str] | None = None) -> tuple[str, list[tuple[float, str]]]:
     """Return (index.html, sfx events) for the whole episode.
 
     captions: [(t0, t1, text)] burned into a 9:16 Shorts (ignored for 16:9, which ships its captions as .srt only).
+    progress_labels: the pills a shot/beat "progress": n lights up (Format D uses them as the layer mini-map).
     """
+    labels = progress_labels or STEP_LABELS
     beats = plan_beats(shots)
     captions = captions if height > width else None
     lay = _layout(width, height, captions=bool(captions))
@@ -221,7 +227,9 @@ def build_motion_html(shots: list[dict], width: int, height: int, title: str = "
             k = min(1.0, sw / w, sh / hh)
             return f"width:{w:.0f}px;height:{hh:.0f}px;transform:scale({k:.3f})"
 
-        ctx = {"t0": beat["t0"], "dur": beat["dur"], "fit": fit, "events": events, "mini_host": mini_host, "stage": (sw, sh)}
+        # "tall" = the canvas is 9:16 even when captions leave a stage wider than it is high
+        ctx = {"t0": beat["t0"], "dur": beat["dur"], "fit": fit, "events": events, "mini_host": mini_host, "stage": (sw, sh),
+               "tall": height > width}
         body, scene_js = SCENES[beat["type"]](bid, beat, ctx)
         bubble = ""
         if h.get("bubble") and lay[h["pos"]]["bubble"]:
@@ -258,7 +266,7 @@ def build_motion_html(shots: list[dict], width: int, height: int, title: str = "
         if beat["progress"] != prev_progress:
             if beat["progress"]:
                 js.append(f'tl.set("#steps", {{ display: "flex" }}, {t:.3f});')
-                for k in range(1, 4):
+                for k in range(1, len(labels) + 1):
                     js.append(f'tl.set("#st{k}", {{ attr: {{ class: "step{" on" if k == beat["progress"] else ""}" }} }}, {t:.3f});')
             else:
                 js.append(f'tl.set("#steps", {{ display: "none" }}, {t:.3f});')
@@ -286,14 +294,15 @@ def build_motion_html(shots: list[dict], width: int, height: int, title: str = "
     first = beats[0]["host"]
     init_arm = _resolve_jointed_arm(first["arm"], first["pos"], tall=height > width) if host_arms == "jointed" else first["arm"]
     box0 = lay[first["pos"]]["host"] or {"left": -999, "top": 0, "w": 10, "h": 10}
-    steps = "".join(f'<div id="st{k}" class="step">{esc(lbl)}</div>' for k, lbl in enumerate(STEP_LABELS, 1))
+    steps = "".join(f'<div id="st{k}" class="step">{esc(lbl)}</div>' for k, lbl in enumerate(labels, 1))
+    steps_cls = ' class="many"' if len(labels) > 3 else ""  # 9:16 shows only the lit pill when more than 3 do not fit
     html = f"""<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
   <title>{esc(title)}</title>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <style>{motion_css(width, height)}{FOOTAGE_CSS}{COMPARE_CSS}</style>
+  <style>{motion_css(width, height)}{FOOTAGE_CSS}{COMPARE_CSS}{TERMCAST_SCENE_CSS}{COURSE_CSS}</style>
 </head>
 <body>
   <div id="root" data-composition-id="main" data-start="0" data-duration="{total:.3f}" data-width="{width}" data-height="{height}">
@@ -302,7 +311,7 @@ def build_motion_html(shots: list[dict], width: int, height: int, title: str = "
       {"".join(scenes)}
       <div id="thiet" data-layout-ignore style="left:{box0['left']}px;top:{box0['top']}px;width:{box0['w']}px;height:{box0['h']}px;{'' if lay[first['pos']]['host'] else 'display:none'}">
         <div id="thiet-flip"><div id="thiet-bob">{build_lip_sync_rig_svg(initial_expr=first['face'], initial_pose=init_arm, arms=host_arms)}</div></div></div>
-      <div id="steps">{steps}</div>
+      <div id="steps"{steps_cls}>{steps}</div>
       <div class="brand">{esc(brand_head)}&nbsp;<span>{esc(brand_tail)}</span></div>
       {"".join(f'<div id="sc{i}" class="scap"><span>{esc(text)}</span></div>' for i, (_a, _b, text) in enumerate(captions or []))}
       <div id="wipe" data-layout-ignore></div>

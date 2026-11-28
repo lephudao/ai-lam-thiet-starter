@@ -94,6 +94,21 @@ yt-dlp --version
 
 ---
 
+## 7. (Tập 4, Chặng 3) Gemini API key cho giọng đọc Gemini
+
+Giọng Edge (mặc định) miễn phí và không cần key. Giọng Gemini nghe tự nhiên hơn, cần một key miễn phí của Google:
+1. Vào https://aistudio.google.com/apikey, đăng nhập Google, bấm tạo API key, copy key.
+2. Trong thư mục gốc của bộ code (thư mục có README.md), chép file `.env.example` thành `.env`:
+   ```
+   cp .env.example .env          # Windows: copy .env.example .env
+   ```
+3. Mở `.env` bằng trình soạn thảo, dán key ngay sau `GEMINI_API_KEY=`, lưu lại.
+
+> Key là mật khẩu: **không dán key vào khung chat với Claude**, không gửi cho ai. File `.env` đã nằm trong `.gitignore` nên không bị đưa lên GitHub.
+> Gói miễn phí có giới hạn số lần gọi mỗi phút và mỗi ngày (xem trong AI Studio). Gặp lỗi 429 thì chờ một lúc rồi chạy lại: câu nào đọc xong rồi được giữ trong `.cache/`.
+
+---
+
 ## Bật môi trường Python của bộ code (mỗi lần mở terminal mới)
 
 Trong thư mục bộ code (thư mục có README.md):

@@ -1,0 +1,87 @@
+{
+  "title": "Vì sao bầu trời màu xanh?",
+  "brand": "KÊNH CỦA BẠN",
+  "shots": [
+    {
+      "id": "s01_cau_hoi",
+      "text": "Ánh nắng mặt trời là ánh sáng trắng, vậy mà ngước lên thì trời lại màu xanh. Màu xanh đó từ đâu ra?",
+      "beats": [
+        {"type": "kinetic", "lines": ["Nắng: [[ánh sáng trắng]]", "Trời: {{màu xanh}}"], "host": {"pos": "right", "face": "skeptical"}},
+        {"at": "Màu xanh đó", "type": "kinetic", "tr": "slide", "size": "xl", "lines": ["Vì sao trời", "[[màu xanh]]?"], "host": {"pos": "right", "face": "thinking", "arm": "chin"}}
+      ]
+    },
+    {
+      "id": "s02_bay_mau",
+      "text": "Thiệt ra ánh sáng trắng là bảy màu trộn lại, từ đỏ, cam, vàng, lục, tới lam, chàm, tím.",
+      "beats": [
+        {"type": "kinetic", "lines": ["Ánh sáng trắng", "= [[7 màu]] trộn lại"], "host": {"pos": "right", "face": "happy", "arm": "point"}},
+        {"at": "từ đỏ", "type": "kinetic", "tr": "wipe", "size": "m", "lines": ["Đỏ · Cam · Vàng · Lục", "[[Lam]] · Chàm · Tím"], "host": {"pos": "corner", "face": "neutral"}}
+      ]
+    },
+    {
+      "id": "s03_va_phan_tu",
+      "text": "Khi vào bầu khí quyển, ánh nắng va phải vô số phân tử khí nhỏ xíu và bị hắt văng ra khắp hướng.",
+      "beats": [
+        {"type": "flow", "title": "Đường đi của ánh nắng", "nodes": [
+          {"icon": "spark", "label": "Mặt trời", "sub": "ánh sáng trắng"},
+          {"icon": "wave", "label": "Không khí", "sub": "hắt văng ánh sáng", "hot": true},
+          {"icon": "eye", "label": "Mắt bạn", "sub": "thấy màu trời"}
+        ]}
+      ]
+    },
+    {
+      "id": "s04_song_ngan",
+      "text": "Màu có bước sóng càng ngắn thì bị hắt văng càng mạnh. Màu lam bị hắt mạnh gần gấp sáu lần màu đỏ.",
+      "beats": [
+        {"type": "kinetic", "lines": ["Sóng càng [[ngắn]]", "hắt văng càng [[mạnh]]"], "host": {"pos": "right", "face": "neutral", "arm": "point"}},
+        {"at": "Màu lam bị hắt", "type": "big_number", "tr": "zoom", "run": 0.25, "icon": "wave", "tone": "good", "label": "LAM SO VỚI ĐỎ", "steps": ["×1", "×5,9"], "sub": "lam 450 nm · đỏ 700 nm", "host": {"pos": "left", "face": "shocked"}}
+      ]
+    },
+    {
+      "id": "s05_toi_mat",
+      "text": "Nên nhìn hướng nào, bạn cũng gặp màu lam đã bị hắt văng khắp trời bay tới mắt. Vậy là trời màu xanh.",
+      "beats": [
+        {"type": "kinetic", "size": "xl", "lines": ["Lam bay tới", "[[mắt bạn]]"], "host": {"pos": "left", "face": "happy", "arm": "point"}},
+        {"at": "Vậy là trời", "type": "kinetic", "tr": "wipe", "bg": "cobalt", "lines": ["Trời = [[màu lam]]", "hắt văng khắp nơi"], "host": {"pos": "right", "face": "wink"}}
+      ]
+    },
+    {
+      "id": "s06_mau_tim",
+      "text": "Màu tím còn bị hắt mạnh hơn nữa, nhưng nắng có ít tím và mắt người kém nhạy với tím, nên mình vẫn thấy xanh.",
+      "beats": [
+        {"type": "checklist", "title": "Sao không phải màu tím?", "items": [
+          {"t": "Nắng có ít màu tím", "ok": false},
+          {"t": "Mắt người kém nhạy với tím", "ok": false},
+          {"t": "Nổi nhất còn lại: [[màu lam]]", "ok": true}
+        ], "host": {"pos": "right", "face": "thinking", "arm": "chin"}}
+      ]
+    },
+    {
+      "id": "s07_hoang_hon",
+      "text": "Lúc hoàng hôn, nắng chiếu xiên nên phải xuyên qua lớp không khí dày hơn nhiều, màu lam bị hắt hết dọc đường.",
+      "beats": [
+        {"type": "chapter", "num": "HOÀNG HÔN", "title": "Sao trời chiều đỏ?"},
+        {"at": "dày hơn nhiều", "type": "flow", "tr": "slide", "nodes": [
+          {"icon": "spark", "label": "Nắng chiều", "sub": "chiếu xiên"},
+          {"icon": "wave", "label": "Không khí dày", "sub": "lam bị hắt hết", "hot": true},
+          {"icon": "eye", "label": "Mắt bạn", "sub": "còn đỏ, cam"}
+        ]}
+      ]
+    },
+    {
+      "id": "s08_do_ruc",
+      "text": "Chỉ còn đỏ và cam đi tới được mắt bạn, nên bầu trời chiều mới đỏ rực.",
+      "beats": [
+        {"type": "kinetic", "bg": "plum", "lines": ["Còn lại: {{đỏ}} và {{cam}}", "trời chiều [[đỏ rực]]"], "host": {"pos": "right", "face": "shocked"}}
+      ]
+    },
+    {
+      "id": "s09_tom_lai",
+      "text": "Tóm lại, trời xanh vì không khí hắt văng màu lam mạnh nhất. Lần sau ngước lên, bạn kể cho bạn bè nghe nha!",
+      "beats": [
+        {"type": "kinetic", "lines": ["Không khí hắt [[lam]]", "mạnh nhất → trời xanh"], "host": {"pos": "right", "face": "happy", "arm": "point"}},
+        {"at": "Lần sau", "type": "kinetic", "tr": "wipe", "bg": "yellow", "align": "center", "size": "xl", "lines": ["Kể cho bạn bè nghe!"], "host": {"pos": "center", "face": "happy", "arm": "point", "bubble": "Hết rồi nè!"}}
+      ]
+    }
+  ]
+}

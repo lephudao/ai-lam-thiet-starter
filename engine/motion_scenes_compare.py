@@ -33,6 +33,20 @@ COMPARE_CSS = f"""
     .cmp-stat.bad b {{ color: #FF5C77; }}
     .film-full {{ position: absolute; inset: 0; background: #000; }}
     .film-full video {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }}
+    /* device: "laptop" — the finished film plays inside a laptop screen so the viewer reads it as the product.
+       Plain CSS (no filter: blur, which forces HyperFrames into slow screenshot capture). */
+    .film-device {{ position: absolute; inset: 0; background: {NAVY}; }}
+    .lap {{ position: absolute; left: 50%; top: 104px; width: 1320px; transform: translateX(-50%); }}
+    .lap-screen {{ position: relative; height: 767px; background: #05060D; border: 3px solid #3A4060; border-radius: 30px;
+      box-shadow: 0 30px 60px rgba(0,0,0,.45); }}
+    .lap-screen video {{ position: absolute; left: 28px; top: 28px; width: 1258px; height: 708px; object-fit: cover;
+      border-radius: 8px; background: #000; }}
+    .lap-cam {{ position: absolute; left: 50%; top: 10px; width: 9px; height: 9px; margin-left: -4px; border-radius: 50%;
+      background: #2B3270; }}
+    .lap-base {{ position: relative; width: 1520px; height: 32px; margin-left: -100px; border-radius: 0 0 30px 30px;
+      background: linear-gradient(#D7DBEA, #8C93B0); }}
+    .lap-base i {{ position: absolute; left: 50%; top: 0; width: 230px; height: 13px; margin-left: -115px;
+      border-radius: 0 0 14px 14px; background: #6B728E; }}
     .film-tag {{ position: absolute; left: 36px; bottom: 36px; font-size: 40px; font-weight: 900; color: {NAVY};
       background: {YELLOW}; padding: 8px 22px; border-radius: 12px; }}
     @media (max-aspect-ratio: 1/1) {{
@@ -84,6 +98,9 @@ def compare(bid: str, b: dict, ctx: dict) -> tuple[str, str]:
 
 def film(bid: str, b: dict, ctx: dict) -> tuple[str, str]:
     tag = f'<div class="film-tag">{esc(b["tag"])}</div>' if b.get("tag") else ""
+    if b.get("device") == "laptop":  # Ep.04: the 60 s video Claude Code made, shown as the finished product on a laptop
+        return (f'<div class="film-device"><div class="lap"><div class="lap-screen"><span class="lap-cam"></span>'
+                f'{_video(f"{bid}-v", b, ctx)}</div><div class="lap-base"><i></i></div></div>{tag}</div>'), ""
     return f'<div class="film-full">{_video(f"{bid}-v", b, ctx)}{tag}</div>', ""
 
 

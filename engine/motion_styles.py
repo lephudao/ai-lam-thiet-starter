@@ -35,6 +35,7 @@ def _tall_css(width: int, height: int) -> str:
     .bign {{ flex-direction: column; gap: 20px; text-align: center; }} .kpi-row, .demo3 {{ flex-direction: column; }}
     .brand {{ left: {sx0}px; right: auto; top: {sy0}px; font-size: 24px; }}
     #steps {{ left: auto; right: {width - sx1}px; top: {sy0}px; }} .step {{ font-size: 22px; padding: 6px 14px; }}
+    #steps.many .step:not(.on) {{ display: none; }}
     .scap {{ position: absolute; left: {sx0}px; width: {sx1 - sx0}px; top: {TALL_CAPTION_TOP}px; height: {TALL_CAPTION_H}px;
       z-index: 28; display: none; align-items: flex-end; justify-content: center; text-align: center; }}
     .scap span {{ background: rgba(17,20,39,.86); color: #FFFFFF; font-size: 44px; font-weight: 800; line-height: 1.25;

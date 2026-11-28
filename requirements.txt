@@ -2,3 +2,4 @@ numpy>=1.24
 pyyaml>=6
 edge-tts>=6.1
 pillow>=10
+pyte>=0.8

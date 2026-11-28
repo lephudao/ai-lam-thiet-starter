@@ -1,0 +1,18 @@
+# Giọng đọc. `provider` chọn 1 trong 2 loại:
+#   edge   - giọng Microsoft Edge: miễn phí, không cần key (mặc định).
+#            `voice`: vi-VN-NamMinhNeural (nam) hoặc vi-VN-HoaiMyNeural (nữ) · `rate`: "+0%" chậm hơn, "+10%" nhanh hơn.
+#   gemini - giọng Google Gemini: tự nhiên hơn, cần GEMINI_API_KEY trong file .env ở thư mục gốc
+#            (chép từ .env.example, cách lấy key xem HUONG-DAN-CAI-DAT.md). Đừng dán key vào khung chat.
+#            `gemini_voice`: giọng có sẵn của Gemini, ví dụ Aoede, Kore (nữ) · Charon, Puck (nam).
+#            `style`: dặn cách đọc (máy không đọc câu này thành tiếng).
+tts:
+  provider: edge
+  voice: vi-VN-NamMinhNeural
+  rate: "+6%"
+  gemini_voice: Aoede
+  style: "Giọng miền Nam Sài Gòn, trẻ, tự nhiên, rõ chữ, như đang kể chuyện cho bạn bè nghe."
+
+# Chữ máy hay đọc trẹo → viết lại theo cách đọc. Nghe thấy sai chữ nào thì thêm chữ đó vào đây.
+pronunciation_dictionary:
+  Claude: "Clốt"
+  nm: "na-nô-mét"
