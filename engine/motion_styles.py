@@ -18,8 +18,8 @@ TALL_TOP_BAND = 66  # brand + step pills row (~48 px) and a gap above the 9:16 s
 TALL_CAPTION_TOP, TALL_CAPTION_H = 1004, 130
 
 
-def motion_css(width: int, height: int) -> str:
-    return _base_css(width, height) + (_tall_css(width, height) if height > width else "")
+def motion_css(width: int, height: int, has_phone: bool = False) -> str:
+    return _base_css(width, height, has_phone=has_phone) + (_tall_css(width, height) if height > width else "")
 
 
 def _tall_css(width: int, height: int) -> str:
@@ -33,6 +33,7 @@ def _tall_css(width: int, height: int) -> str:
     .kin-xl .kin-line {{ font-size: 96px; }} .kin-l .kin-line {{ font-size: 76px; }} .kin-m .kin-line {{ font-size: 60px; }}
     .kin-big {{ font-size: 200px; }} .chap-title {{ font-size: 84px; }} .bign-num {{ font-size: 150px; }}
     .bign {{ flex-direction: column; gap: 20px; text-align: center; }} .kpi-row, .demo3 {{ flex-direction: column; }}
+    .kpi-card {{ min-width: 0; width: 100%; }} .kpi-val {{ white-space: normal; }}
     .brand {{ left: {sx0}px; right: auto; top: {sy0}px; font-size: 24px; }}
     #steps {{ left: auto; right: {width - sx1}px; top: {sy0}px; }} .step {{ font-size: 22px; padding: 6px 14px; }}
     #steps.many .step:not(.on) {{ display: none; }}
@@ -51,7 +52,8 @@ def _dots(color: str) -> str:
             f"<circle cx='2' cy='2' r='2' fill='{c}'/></svg>\")")
 
 
-def _base_css(width: int, height: int) -> str:
+def _base_css(width: int, height: int, has_phone: bool = False) -> str:
+    lens_blur = " filter: blur(1.5px);" if has_phone else ""
     return f"""
     @font-face {{ font-family: 'BeVietnamPro'; src: url('assets/fonts/BeVietnamPro-Bold.ttf') format('truetype'); font-weight: 700; }}
     @font-face {{ font-family: 'BeVietnamPro'; src: url('assets/fonts/BeVietnamPro-ExtraBold.ttf') format('truetype'); font-weight: 800; }}
@@ -226,7 +228,7 @@ def _base_css(width: int, height: int) -> str:
     .tiny-lines i {{ display: block; height: 5px; background: #8A93A8; border-radius: 2px; }}
     .lens {{ position: absolute; left: 20px; top: 120px; width: 150px; height: 150px; border-radius: 50%; border: 8px solid {YELLOW}; overflow: hidden;
       background: #E9EDF5; box-shadow: 0 10px 30px rgba(0,0,0,.45); }}
-    .lens-in {{ width: 280px; transform: scale(1.7); transform-origin: 0 0; filter: blur(1.5px); }}
+    .lens-in {{ width: 280px; transform: scale(1.7); transform-origin: 0 0;{lens_blur} }}
     .phone-note {{ display: flex; flex-direction: column; gap: 26px; max-width: 780px; }}
     .ph-l {{ font-size: 66px; font-weight: 900; line-height: 1.12; opacity: 0; }}
     .ph-s {{ font-size: 40px; font-weight: 800; color: {MUTED}; line-height: 1.3; opacity: 0; }}
@@ -308,13 +310,13 @@ def _base_css(width: int, height: int) -> str:
     /* ---------- flow ---------- */
     .flow-col {{ display: flex; flex-direction: column; align-items: center; gap: 56px; }}
     .kin-m-title {{ font-size: 66px; font-weight: 900; text-align: center; line-height: 1.12; }}
-    .flow-row {{ display: flex; align-items: center; }}
-    .fl-node {{ width: 270px; background: {CARD}; border: 3px solid {BORDER}; border-radius: 26px; padding: 26px 16px; color: {YELLOW};
-      display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0; }}
+    .flow-row {{ display: flex; align-items: stretch; }}
+    .fl-node {{ min-width: 270px; width: auto; max-width: 440px; background: {CARD}; border: 3px solid {BORDER}; border-radius: 26px; padding: 26px 28px; color: {YELLOW};
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; opacity: 0; }}
     .fl-hot {{ border-color: {YELLOW}; background: #262010; }}
     .fl-lbl {{ font-size: 32px; font-weight: 900; color: {WHITE}; text-align: center; }}
     .fl-sub {{ font-size: 28px; font-weight: 800; color: {MUTED}; text-align: center; line-height: 1.25; }}
-    .fl-arrow {{ width: 80px; height: 10px; background: {BORDER}; margin: 0 8px; border-radius: 5px; overflow: hidden; }}
+    .fl-arrow {{ align-self: center; flex-shrink: 0; width: 72px; height: 10px; background: {BORDER}; margin: 0 8px; border-radius: 5px; overflow: hidden; }}
     .fl-arrow-fill {{ height: 100%; width: 0; background: {YELLOW}; }}
 
     /* ---------- checklist / poll ---------- */
@@ -332,10 +334,11 @@ def _base_css(width: int, height: int) -> str:
 
     /* ---------- KPI scoreboard ---------- */
     .kpi-col {{ display: flex; flex-direction: column; align-items: center; gap: 44px; }}
-    .kpi-row {{ display: flex; gap: 30px; }}
-    .kpi-card {{ width: 470px; background: {CARD}; border: 4px solid {YELLOW}; border-radius: 26px; padding: 30px 24px; text-align: center; opacity: 0; }}
-    .kpi-lbl {{ font-size: 32px; font-weight: 900; color: {MUTED}; }}
-    .kpi-val {{ font-size: 100px; font-weight: 900; color: {YELLOW}; margin: 10px 0; line-height: 1.05; }}
+    .kpi-row {{ display: flex; align-items: stretch; gap: 30px; }}
+    .kpi-card {{ min-width: 450px; width: auto; background: {CARD}; border: 4px solid {YELLOW}; border-radius: 26px; padding: 30px 36px; text-align: center;
+      display: flex; flex-direction: column; justify-content: center; opacity: 0; }}
+    .kpi-lbl {{ font-size: 32px; font-weight: 900; color: {MUTED}; white-space: nowrap; }}
+    .kpi-val {{ font-size: 96px; font-weight: 900; color: {YELLOW}; margin: 10px 0; line-height: 1.08; white-space: nowrap; }}
     .kpi-sub {{ font-size: 28px; font-weight: 800; color: {WHITE}; }}
 
     /* ---------- retention chart ---------- */

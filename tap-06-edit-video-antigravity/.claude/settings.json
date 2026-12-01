@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/kiem_ban_dung.py\" --hook",
+            "statusMessage": "Kiểm ban_dung.json"
+          }
+        ]
+      }
+    ]
+  }
+}

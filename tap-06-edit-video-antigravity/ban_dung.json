@@ -1,0 +1,174 @@
+{
+  "title": "3 Nút Chỉnh Trước Khi Quay Màn Hình",
+  "brand": "AI LÀM THIỆT",
+  "source": "nguyen-lieu/quay_tho.mp4",
+  "progress_labels": [
+    "1. Khóa 1080p",
+    "2. Zoom 150%",
+    "3. Chuẩn -16 LUFS"
+  ],
+  "shots": [
+    {
+      "id": "s01_mo_dau",
+      "clip": [2.35, 9.16],
+      "progress": 1,
+      "text": "Chào bạn, hôm nay mình chỉ nhanh 3 nút chỉnh giúp video quay màn hình của bạn nét căng ngay từ đầu mà khỏi cực công hậu kỳ.",
+      "beats": [
+        {
+          "type": "screenrec",
+          "title": "Bảng thiết lập trước khi bấm quay màn hình",
+          "zooms": [
+            {"at": 0.18, "x": 0.62, "y": 0.43, "scale": 1.30, "hold": 2.4}
+          ],
+          "marks": [
+            {"at": 0.22, "until": 0.88, "x": 0.300, "y": 0.244, "w": 0.596, "h": 0.384, "text": "3 nút chỉnh gốc"}
+          ]
+        },
+        {
+          "at": "nét căng ngay từ đầu",
+          "type": "kinetic",
+          "tr": "zoom",
+          "align": "center",
+          "size": "l",
+          "kicker": "MẸO QUAY MÀN HÌNH",
+          "lines": [
+            "Chỉnh [[3 nút]] ngay từ đầu",
+            "Nét căng thiệt lẹ · {{Khỏi cực hậu kỳ}}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02_do_phan_giai",
+      "clip": [21.92, 29.95],
+      "progress": 1,
+      "text": "Đầu tiên, bạn khóa độ phân giải ở mức Full HD 30 khung hình trên giây và bật chế độ không làm phiền để tin nhắn riêng không nhảy lên giữa chừng.",
+      "beats": [
+        {
+          "type": "screenrec",
+          "title": "Bước 1 · Khóa chuẩn Full HD & Chặn tin nhắn nhảy",
+          "zooms": [
+            {"at": 0.18, "x": 0.63, "y": 0.38, "scale": 1.33, "hold": 2.6}
+          ],
+          "marks": [
+            {"at": 0.22, "until": 0.88, "x": 0.302, "y": 0.245, "w": 0.592, "h": 0.250, "text": "1920×1080 · 30 FPS"}
+          ]
+        },
+        {
+          "at": "chế độ không làm phiền",
+          "type": "checklist",
+          "tr": "slide",
+          "title": "2 nút gạt trước khi bấm quay",
+          "items": [
+            {"ok": true, "t": "Khóa [[Full HD 1080p · 30fps]] nhẹ máy"},
+            {"ok": true, "t": "Bật [[Không làm phiền]] chặn tin nhắn riêng"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03_co_chu",
+      "clip": [32.92, 40.05],
+      "progress": 2,
+      "text": "Thứ 2, trước khi bấm máy, bạn phóng cỡ chữ trình duyệt lên 150% để người xem trên điện thoại đọc rõ từng dòng.",
+      "beats": [
+        {
+          "type": "screenrec",
+          "title": "Bước 2 · Phóng cỡ chữ trình duyệt lên 150%",
+          "zooms": [
+            {"at": 0.18, "x": 0.63, "y": 0.40, "scale": 1.32, "hold": 2.4}
+          ],
+          "marks": [
+            {"at": 0.22, "until": 0.88, "x": 0.302, "y": 0.245, "w": 0.592, "h": 0.295, "text": "Zoom chữ 150%"}
+          ]
+        },
+        {
+          "at": "để người xem trên",
+          "type": "big_number",
+          "tr": "zoom",
+          "icon": "eye",
+          "tone": "good",
+          "run": 0.35,
+          "label": "PHÓNG CỠ CHỮ TRÌNH DUYỆT",
+          "steps": ["100%", "150%"],
+          "sub": "Đọc rõ từng dòng trên điện thoại"
+        }
+      ]
+    },
+    {
+      "id": "s04_mic_tho",
+      "clip": [51.92, 56.12],
+      "progress": 3,
+      "text": "Thứ 3, micro thu thô thường nhỏ xíu à, quanh mức trừ 24 LUFS.",
+      "beats": [
+        {
+          "type": "screenrec",
+          "title": "Bước 3 · Mức âm lượng micro thu thô ban đầu",
+          "zooms": [
+            {"at": 0.18, "x": 0.62, "y": 0.39, "scale": 1.30, "hold": 2.5}
+          ],
+          "marks": [
+            {"at": 0.22, "until": 0.88, "x": 0.302, "y": 0.245, "w": 0.592, "h": 0.298, "text": "Thu thô -24 LUFS"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05_chuan_lufs",
+      "clip": [56.92, 61.68],
+      "progress": 3,
+      "text": "Bạn nhớ kéo chuẩn hóa lên trừ 16 LUFS để tiếng dày và đều trên YouTube.",
+      "beats": [
+        {
+          "type": "screenrec",
+          "title": "Bước 3 · Kéo chuẩn hóa âm lượng lên -16 LUFS",
+          "zooms": [
+            {"at": 0.15, "x": 0.64, "y": 0.47, "scale": 1.35, "hold": 1.8}
+          ],
+          "marks": [
+            {"at": 0.20, "until": 0.88, "x": 0.302, "y": 0.402, "w": 0.592, "h": 0.140, "text": "Chuẩn -16.0 LUFS"}
+          ]
+        },
+        {
+          "at": "để tiếng dày",
+          "type": "kpi",
+          "tr": "zoom",
+          "title": "Chuẩn âm lượng giọng nói YouTube",
+          "items": [
+            {"label": "THU THÔ MẶC ĐỊNH", "steps": ["-24 LUFS"], "sub": "Nhỏ, người xem phải vặn loa"},
+            {"label": "CHUẨN YOUTUBE", "steps": ["-16 LUFS"], "sub": "Tiếng dày, rõ và đều thiệt êm"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06_chot_quy_trinh",
+      "clip": [64.20, 70.90],
+      "progress": 3,
+      "text": "Chỉ tốn 40 giây chỉnh 3 nút này trước khi quay, bạn sẽ đỡ phải quay đi quay lại cả buổi chiều. Chúc bạn làm mượt ngay lần đầu nha.",
+      "beats": [
+        {
+          "type": "screenrec",
+          "title": "Sẵn sàng bấm quay trong 40 giây",
+          "zooms": [
+            {"at": 0.15, "x": 0.64, "y": 0.33, "scale": 1.34, "hold": 2.2}
+          ],
+          "marks": [
+            {"at": 0.20, "until": 0.88, "x": 0.302, "y": 0.246, "w": 0.592, "h": 0.144, "text": "40 giây · Hoàn tất"}
+          ]
+        },
+        {
+          "at": "quay đi quay lại",
+          "type": "flow",
+          "tr": "slide",
+          "title": "Quy trình 40 giây trước khi bấm quay",
+          "nodes": [
+            {"icon": "film", "label": "1080p · 30fps", "sub": "Nhẹ máy, tắt báo"},
+            {"icon": "eye", "label": "Zoom 150%", "sub": "Đọc rõ chữ nhỏ", "hot": true},
+            {"icon": "mic", "label": "-16 LUFS", "sub": "Tiếng dày, đều"}
+          ]
+        }
+      ]
+    }
+  ]
+}

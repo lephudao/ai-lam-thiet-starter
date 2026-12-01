@@ -139,9 +139,13 @@ def kpi(bid: str, b: dict, ctx: dict) -> tuple[str, str]:
     """Scoreboard of 2–3 cards whose values count through their steps one card after another."""
     t0, dur = ctx["t0"], ctx["dur"]
     items = b["items"]
+    max_chars = max((len(str(s)) for it in items for s in it["steps"]), default=4)
+    budget_px = 580 if len(items) <= 2 else 390
+    val_px = max(54, min(96, int(budget_px / max(1.0, 0.61 * max_chars))))
+    val_style = f' style="font-size:{val_px}px"' if val_px < 96 else ""
     cards = "".join(
         f'<div id="{bid}-k{i}" class="kpi-card"><div class="kpi-lbl">{rich(it["label"])}</div>'
-        f'<div class="kpi-val">{counter_html(f"{bid}-v{i}", it["steps"], "kpi-num")}</div>'
+        f'<div class="kpi-val"{val_style}>{counter_html(f"{bid}-v{i}", it["steps"], "kpi-num")}</div>'
         f'<div class="kpi-sub">{rich(it.get("sub", ""))}</div></div>'
         for i, it in enumerate(items)
     )

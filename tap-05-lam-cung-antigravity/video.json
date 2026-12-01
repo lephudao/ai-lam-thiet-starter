@@ -1,0 +1,61 @@
+{
+  "title": "Vì sao ngáp lại lây sang người ngồi cạnh?",
+  "brand": "KÊNH CỦA BẠN",
+  "shots": [
+    {
+      "id": "s01_cau_hoi",
+      "text": "Chỉ cần nhìn người đối diện ngáp một cái, ba giây sau miệng bạn cũng tự há ra theo. Vì sao kỳ vậy?",
+      "beats": [
+        {"type": "kinetic", "align": "center", "size": "m", "kicker": "PHẢN XẠ LẠ", "lines": ["Thấy người ta [[ngáp]]", "Bạn {{ngáp theo}} liền!"], "host": {"pos": "right", "face": "shocked", "arm": "point"}},
+        {"at": "Vì sao", "type": "kinetic", "align": "center", "tr": "slide", "size": "l", "lines": ["Vì sao", "[[lây nhanh]] vậy?"], "host": {"pos": "left", "face": "thinking", "arm": "chin"}}
+      ]
+    },
+    {
+      "id": "s02_khong_phai_thieu_oxy",
+      "text": "Nhiều bạn tưởng ngáp là do thiếu oxy, nhưng các thí nghiệm đo thiệt cho thấy tăng thêm oxy cũng không làm bạn bớt ngáp chút nào.",
+      "beats": [
+        {"type": "kinetic", "align": "center", "bg": "plum", "lines": ["Thiếu oxy?", "{{Hiểu lầm cũ!}}"], "host": {"pos": "right", "face": "skeptical"}},
+        {"at": "thí nghiệm đo thiệt", "type": "kinetic", "align": "center", "tr": "wipe", "size": "m", "lines": ["Tăng thêm oxy", "vẫn [[ngáp như thường]]"], "host": {"pos": "corner", "face": "neutral"}}
+      ]
+    },
+    {
+      "id": "s03_lam_mat_nao",
+      "text": "Sự thật là cái ngáp hoạt động như quạt tản nhiệt: khi bạn hít sâu và căng cơ hàm, luồng máu mát được đẩy lên hạ nhiệt cho não.",
+      "beats": [
+        {"type": "chapter", "num": "CƠ CHẾ #1", "title": "Quạt mát cho não", "sub": "Giúp não tỉnh táo trở lại"},
+        {"at": "khi bạn hít sâu", "type": "kpi", "tr": "zoom", "items": [
+          {"label": "CĂNG CƠ HÀM", "steps": ["0", "1"], "sub": "tăng luồng máu"},
+          {"label": "HÍT KHÍ MÁT", "steps": ["0", "2"], "sub": "hạ nhiệt vỏ não"}
+        ], "host": {"pos": "right", "face": "happy", "arm": "point"}}
+      ]
+    },
+    {
+      "id": "s04_te_bao_guong",
+      "text": "Còn chuyện ngáp lây nằm ở nhóm tế bào thần kinh gương trong não, chuyên bắt chước trạng thái để cả nhóm cùng tỉnh táo canh chừng.",
+      "beats": [
+        {"type": "kinetic", "align": "center", "size": "m", "kicker": "CƠ CHẾ #2", "lines": ["Tế bào [[thần kinh gương]]", "đồng bộ cả nhóm"], "host": {"pos": "left", "face": "happy", "arm": "point"}}
+      ]
+    },
+    {
+      "id": "s05_ty_le_lay",
+      "text": "Các nghiên cứu tâm lý ghi nhận khoảng bốn mươi tới sáu mươi phần trăm người trưởng thành sẽ ngáp theo ngay khi thấy người khác ngáp.",
+      "beats": [
+        {"type": "big_number", "icon": "eye", "tone": "good", "run": 0.35, "label": "TỈ LỆ NGÁP LÂY", "steps": ["0%", "60%"], "sub": "người xem bị cuốn theo", "host": {"pos": "right", "face": "shocked"}}
+      ]
+    },
+    {
+      "id": "s06_nguoi_than",
+      "text": "Đặc biệt, bạn càng thân thiết và đồng cảm với một người thì phản xạ ngáp lây từ người đó sang bạn diễn ra càng nhanh.",
+      "beats": [
+        {"type": "kinetic", "align": "center", "bg": "cobalt", "size": "m", "lines": ["Càng [[thân thiết]]", "ngáp lây càng [[nhanh]]"], "host": {"pos": "left", "face": "wink", "arm": "point"}}
+      ]
+    },
+    {
+      "id": "s07_thu_ngay",
+      "text": "Đố bạn nãy giờ nghe chữ ngáp bảy lần liên tiếp, miệng bạn đã lỡ ngáp theo cái nào chưa? Bình luận bên dưới kiểm chứng liền nha!",
+      "beats": [
+        {"type": "kinetic", "align": "center", "bg": "yellow", "size": "l", "lines": ["Bạn vừa [[ngáp]]", "mấy cái rồi?"], "host": {"pos": "center", "face": "happy", "arm": "point"}}
+      ]
+    }
+  ]
+}

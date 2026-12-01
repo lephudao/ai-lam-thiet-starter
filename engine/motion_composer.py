@@ -296,13 +296,14 @@ def build_motion_html(shots: list[dict], width: int, height: int, title: str = "
     box0 = lay[first["pos"]]["host"] or {"left": -999, "top": 0, "w": 10, "h": 10}
     steps = "".join(f'<div id="st{k}" class="step">{esc(lbl)}</div>' for k, lbl in enumerate(labels, 1))
     steps_cls = ' class="many"' if len(labels) > 3 else ""  # 9:16 shows only the lit pill when more than 3 do not fit
+    has_phone = any(b.get("type") == "phone" for b in beats)
     html = f"""<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
   <title>{esc(title)}</title>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-  <style>{motion_css(width, height)}{FOOTAGE_CSS}{COMPARE_CSS}{TERMCAST_SCENE_CSS}{COURSE_CSS}</style>
+  <style>{motion_css(width, height, has_phone=has_phone)}{FOOTAGE_CSS}{COMPARE_CSS}{TERMCAST_SCENE_CSS}{COURSE_CSS}</style>
 </head>
 <body>
   <div id="root" data-composition-id="main" data-start="0" data-duration="{total:.3f}" data-width="{width}" data-height="{height}">

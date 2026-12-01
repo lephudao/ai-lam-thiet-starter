@@ -1,0 +1,19 @@
+# Cấu hình giọng đọc cho Shorts 9:16:
+#   edge   - miễn phí 100%, không cần API key (mặc định để ai tải về cũng chạy được ngay).
+#   gemini - giọng Google Gemini tự nhiên hơn, đọc GEMINI_API_KEY từ file .env ở thư mục gốc bộ code.
+tts:
+  provider: edge
+  voice: vi-VN-NamMinhNeural
+  rate: "+6%"
+  gemini_voice: Aoede
+  style: "Giọng miền Nam Sài Gòn, trẻ, lanh, tự nhiên, rõ chữ, nhịp gọn hợp YouTube Shorts."
+
+pronunciation_dictionary:
+  AI: "Ây-ai"
+  robot: "rô-bốt"
+  Robot: "Rô-bốt"
+  Moravec: "Mô-ra-vếch"
+  Johansson: "Giô-han-xơn"
+  Vallbo: "Van-bô"
+  Rubik: "Ru-bích"
+  oxy: "ô-xy"
