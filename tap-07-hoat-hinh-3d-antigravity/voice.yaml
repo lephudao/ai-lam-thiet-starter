@@ -1,0 +1,21 @@
+# Cấu hình giọng đọc cho Tập 7 (dùng chung cho cả 3D Shorts 9:16 và Vox 16:9):
+#   edge   - miễn phí 100%, không cần API key (mặc định để ai tải về cũng chạy được ngay).
+#   gemini - giọng Google Gemini tự nhiên hơn, đọc GEMINI_API_KEY từ file .env ở thư mục gốc bộ code.
+tts:
+  provider: edge
+  voice: vi-VN-NamMinhNeural
+  rate: "+6%"
+  gemini_voice: Aoede
+  style: "Giọng miền Nam Sài Gòn, trẻ, rõ chữ, nhịp gọn gàng cuốn hút hợp video giải thích khoa học."
+
+pronunciation_dictionary:
+  ETOPS: "I-tốp"
+  Mercator: "Mơ-ca-tơ"
+  FAA: "Ép-ây-ây"
+  ICAO: "Ai-cao"
+  San Francisco: "Xan Phờ-ran-xít-xcô"
+  Alaska: "A-lát-xca"
+  C1: "xê một"
+  C7: "xê bảy"
+  3D: "ba-đê"
+  kg: "ký"

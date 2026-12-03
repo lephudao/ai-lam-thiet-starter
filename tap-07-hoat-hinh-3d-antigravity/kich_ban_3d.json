@@ -1,0 +1,80 @@
+{
+  "mode": "ricks_3d_9x16",
+  "title": "Nghịch lý não đầy việc: Vì sao càng ôm nhiều việc bạn càng đứng hình?",
+  "source_citation": "Rubinstein, Meyer & Evans (2001), Journal of Experimental Psychology: Human Perception and Performance (APA) — 40% productivity cost of task-switching; Bluma Zeigarnik (1927), Psychologische Forschung",
+  "shots": [
+    {
+      "id": "r01",
+      "world": "clocktower_amber",
+      "highlight": "tê cứng",
+      "actors": [
+        { "shirt": "#E59838", "hair": "#7A4B2A", "mood": "shocked", "pose": "hold_prop", "prop": "phone", "from": [-0.52, 0.0, 0.36], "to": [-0.28, 0.0, 0.24], "scale": 1.0 }
+      ],
+      "camera": { "from": [0.25, 2.05, 6.7], "to": [0.12, 1.55, 4.75], "look": [0.22, 1.72, -0.5] },
+      "text": "Bạn từng ngồi trước đống việc tới hai giờ sáng, mà tay bạn cứ tê cứng không nhích nổi việc nào chưa?"
+    },
+    {
+      "id": "r02",
+      "world": "clocktower_indigo",
+      "highlight": "quá tải",
+      "actors": [
+        { "shirt": "#E59838", "hair": "#7A4B2A", "mood": "worried", "pose": "head_clutch", "prop": "none", "from": [-0.25, 0.0, 0.35], "to": [-0.25, 0.0, 0.35], "scale": 1.0 }
+      ],
+      "camera": { "from": [-1.25, 3.15, 7.1], "to": [-0.32, 1.82, 5.05], "look": [0.0, 1.45, -0.4] },
+      "text": "Bạn hay tự trách mình lười biếng, nhưng thiệt ra bộ não của bạn đang sập cầu chì vì quá tải chuyển mạch."
+    },
+    {
+      "id": "r03",
+      "world": "street_bottleneck",
+      "highlight": "bốn mươi phần trăm",
+      "actors": [
+        { "shirt": "#E59838", "hair": "#7A4B2A", "mood": "tired", "pose": "stand", "prop": "paper", "from": [0.0, 0.14, 0.28], "to": [0.0, 0.14, 0.28], "scale": 0.92 },
+        { "shirt": "#4E9F8B", "hair": "#3B2618", "mood": "worried", "pose": "stand", "prop": "none", "from": [-1.06, 0.14, 0.05], "to": [-1.06, 0.14, 0.05], "scale": 0.88 },
+        { "shirt": "#A4506B", "hair": "#2B1B17", "mood": "tired", "pose": "head_clutch", "prop": "none", "from": [1.06, 0.14, 0.05], "to": [1.06, 0.14, 0.05], "scale": 0.88 }
+      ],
+      "camera": { "from": [-1.25, 1.85, 7.5], "to": [1.05, 1.62, 6.2], "look": [0.0, 1.48, -0.3] },
+      "text": "Theo thực nghiệm của Hiệp hội Tâm lý Hoa Kỳ, nhảy qua lại giữa các việc dở dang ngốn mất bốn mươi phần trăm tốc độ của bạn."
+    },
+    {
+      "id": "r04",
+      "world": "underground_shaft",
+      "highlight": "chạy ngầm",
+      "actors": [
+        { "shirt": "#E59838", "hair": "#7A4B2A", "mood": "worried", "pose": "stand", "prop": "none", "from": [0.0, -2.72, 0.18], "to": [0.0, -2.72, 0.18], "scale": 0.65 }
+      ],
+      "camera": { "from": [0.0, 0.35, 8.1], "to": [0.0, 0.65, 11.2], "look": [0.0, 0.45, 0.0] },
+      "text": "Nhà tâm lý Zeigarnik phát hiện mỗi việc bỏ lửng giống hệt một ứng dụng chạy ngầm, âm thầm rút cạn bộ nhớ trong đầu bạn."
+    },
+    {
+      "id": "r05",
+      "world": "clocktower_indigo",
+      "highlight": "đóng băng",
+      "actors": [
+        { "shirt": "#E59838", "hair": "#7A4B2A", "mood": "tired", "pose": "head_clutch", "prop": "none", "from": [-0.22, 0.0, 0.35], "to": [-0.22, 0.0, 0.35], "scale": 1.0 }
+      ],
+      "camera": { "from": [0.95, 1.15, 4.35], "to": [-0.25, 1.35, 3.4], "look": [-0.2, 1.38, 0.2] },
+      "text": "Khi bạn ôm cùng lúc năm việc chưa xong, não bạn không biết cứu bên nào trước nên tự bấm nút đóng băng để tự vệ."
+    },
+    {
+      "id": "r06",
+      "world": "study_sunrise",
+      "highlight": "ra giấy",
+      "actors": [
+        { "shirt": "#E59838", "hair": "#7A4B2A", "mood": "focused", "pose": "write_desk", "prop": "none", "from": [-0.22, 0.0, 0.12], "to": [-0.22, 0.0, 0.12], "scale": 1.0 }
+      ],
+      "camera": { "from": [-1.55, 2.05, 5.8], "to": [0.85, 1.75, 4.7], "look": [0.0, 1.35, 0.4] },
+      "text": "Cách gỡ thiệt ra rất nhẹ: bạn viết tuốt bốn việc còn lại ra giấy để tắt chạy ngầm, chỉ chừa đúng một việc nhỏ trước mặt."
+    },
+    {
+      "id": "r07",
+      "world": "study_sunrise",
+      "highlight": "năm phút",
+      "pause_after_s": 0.95,
+      "actors": [
+        { "shirt": "#E59838", "hair": "#7A4B2A", "mood": "happy", "pose": "stretch_win", "prop": "paper", "from": [-0.22, 0.0, 0.12], "to": [0.05, 0.0, 0.18], "scale": 1.0 }
+      ],
+      "camera": { "from": [-0.85, 1.25, 3.85], "to": [0.45, 2.35, 6.45], "look": [0.05, 1.55, -0.3] },
+      "text": "Bạn thử lấy tờ giấy xả hết việc ngầm trong đầu ra ngay bây giờ đi, tay bạn sẽ tự bắt nhịp lại trong năm phút đầu tiên!"
+    }
+  ]
+}

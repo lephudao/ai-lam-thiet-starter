@@ -1,0 +1,70 @@
+{
+  "mode": "ricks_3d_9x16",
+  "title": "Hiệu ứng Chim Mồi trong quán cà phê: Vì sao ly vừa 55 ngàn nằm sát nút ly lớn 60 ngàn?",
+  "source_citation": "Joel Huber, John Payne & Christopher Puto (1982), Journal of Consumer Research — Asymmetric Dominance (Decoy Effect); Dan Ariely (2008), Predictably Irrational",
+  "shots": [
+    {
+      "id": "c01",
+      "world": "cafe_menu_bar",
+      "highlight": "sát nút ly lớn",
+      "actors": [
+        { "shirt": "#E59838", "hair": "#7A4B2A", "mood": "shocked", "pose": "point_right", "prop": "coin", "from": [-0.66, 0.0, 0.65], "to": [-0.56, 0.0, 0.52], "scale": 0.88 },
+        { "shirt": "#4E9F8B", "hair": "#2B1B17", "mood": "smug", "pose": "stand", "prop": "none", "from": [0.12, 0.0, -1.52], "to": [0.12, 0.0, -1.52], "scale": 0.88 }
+      ],
+      "camera": { "from": [0.22, 2.25, 7.35], "to": [-0.04, 1.82, 5.95], "look": [0.06, 1.85, -1.2] },
+      "text": "Bạn ghé quán định gọi ly nhỏ ba mươi lăm ngàn, nhưng menu lại đặt ly vừa năm mươi lăm ngàn sát nút ly lớn sáu mươi ngàn."
+    },
+    {
+      "id": "c02",
+      "world": "cozy_mug_table",
+      "highlight": "bẫy chim mồi",
+      "actors": [
+        { "shirt": "#E59838", "hair": "#7A4B2A", "mood": "smug", "pose": "stretch_win", "prop": "cup", "from": [-0.42, 0.0, 0.35], "to": [-0.34, 0.0, 0.42], "scale": 0.92 }
+      ],
+      "camera": { "from": [-0.62, 2.12, 6.65], "to": [0.18, 1.72, 5.45], "look": [0.06, 1.78, -0.9] },
+      "text": "Bạn cười đắc ý rút sáu mươi ngàn mua ly lớn vì thấy thêm năm ngàn quá hời, đâu ngờ bạn vừa sập bẫy chim mồi!"
+    },
+    {
+      "id": "c03",
+      "world": "decoy_podium_lab",
+      "highlight": "bẻ lái lựa chọn",
+      "actors": [
+        { "shirt": "#4E9F8B", "hair": "#3B2618", "mood": "focused", "pose": "point_right", "prop": "paper", "from": [-0.74, 0.0, 0.58], "to": [-0.68, 0.0, 0.58], "scale": 0.86 }
+      ],
+      "camera": { "from": [-0.75, 2.35, 7.55], "to": [0.22, 1.85, 6.15], "look": [0.08, 1.82, -1.1] },
+      "text": "Năm một chín tám hai, Giáo sư Huber tại Đại học Duke chứng minh chỉ cần chêm một món mồi dở sẽ bẻ lái lựa chọn của bạn."
+    },
+    {
+      "id": "c04",
+      "world": "decoy_podium_lab",
+      "highlight": "khen ly lớn rẻ",
+      "actors": [
+        { "shirt": "#E59838", "hair": "#7A4B2A", "mood": "worried", "pose": "head_clutch", "prop": "none", "from": [-0.68, 0.0, 0.55], "to": [-0.62, 0.0, 0.55], "scale": 0.88 }
+      ],
+      "camera": { "from": [0.65, 2.42, 7.15], "to": [-0.25, 1.78, 5.85], "look": [0.08, 1.78, -1.0] },
+      "text": "Giáo sư Dan Ariely chỉ ra não bạn thiệt sự mù mờ giá gốc, nên cứ bám ly vừa năm mươi lăm ngàn để khen ly lớn rẻ."
+    },
+    {
+      "id": "c05",
+      "world": "cashier_profit_vault",
+      "highlight": "hai mươi lăm ngàn",
+      "actors": [
+        { "shirt": "#4E9F8B", "hair": "#2B1B17", "mood": "smug", "pose": "hold_prop", "prop": "coin", "from": [-0.62, 0.0, 0.42], "to": [-0.58, 0.0, 0.42], "scale": 0.86 },
+        { "shirt": "#E59838", "hair": "#7A4B2A", "mood": "shocked", "pose": "head_clutch", "prop": "none", "from": [0.62, 0.0, 0.48], "to": [0.58, 0.0, 0.48], "scale": 0.86 }
+      ],
+      "camera": { "from": [0.72, 2.28, 7.25], "to": [-0.22, 1.82, 5.95], "look": [0.0, 1.82, -1.0] },
+      "text": "Thiệt ra ly vừa chỉ bày làm cảnh: thêm chút sữa tốn quán ba ngàn vốn, nhưng dụ bạn vui vẻ móc thêm hai mươi lăm ngàn!"
+    },
+    {
+      "id": "c06",
+      "world": "cafe_menu_bar",
+      "highlight": "che cỡ vừa",
+      "pause_after_s": 0.65,
+      "actors": [
+        { "shirt": "#E59838", "hair": "#7A4B2A", "mood": "happy", "pose": "stand", "prop": "cup", "from": [-0.58, 0.0, 0.48], "to": [-0.26, 0.0, 0.78], "scale": 0.90 }
+      ],
+      "camera": { "from": [-0.15, 1.85, 6.25], "to": [0.22, 2.28, 7.45], "look": [0.06, 1.82, -1.0] },
+      "text": "Lần tới gọi nước, bạn lấy tay che cỡ vừa chim mồi đi, rồi hỏi bụng bạn thiệt sự khát cỡ nào trước khi trả tiền nhé!"
+    }
+  ]
+}

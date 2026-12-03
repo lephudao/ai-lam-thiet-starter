@@ -46,7 +46,9 @@ def load_key(folders: list[Path]) -> str:
 
 
 def _ssl_context() -> ssl.SSLContext:
-    """python.org builds on macOS ship without CA certificates; certifi (installed with edge-tts) fixes that."""
+    """Honor SSL_CERT_FILE/SSL_CERT_DIR when set; otherwise fall back to certifi on macOS python.org builds."""
+    if os.environ.get("SSL_CERT_FILE") or os.environ.get("SSL_CERT_DIR"):
+        return ssl.create_default_context()
     try:
         import certifi
         return ssl.create_default_context(cafile=certifi.where())
