@@ -11,9 +11,9 @@ Code thiệt mà kênh **AI Làm Thiệt** dùng trong video, chia theo từng t
 | **Tập 2** | Làm hoạt hình bằng Claude: đo 15 phim triệu view rồi dựng | [`tap-02-lam-hoat-hinh/`](tap-02-lam-hoat-hinh/) | Phim hoạt hình không lời 88 giây ("30 Ngày Không Lướt") + bộ đo phim | ★★☆ vừa |
 | **Tập 3** | Làm video giải thích có lời + đồ thị sống bằng Claude Code | [`tap-03-video-giai-thich/`](tap-03-video-giai-thich/) | Video giải thích 2 phút ("Bẫy Lương 30 Triệu") + 4 loại đồ thị + 3 bộ vỏ nhân vật + bản dọc 9:16 | ★★☆ vừa |
 | **Tập 4** | Làm cùng Thiệt #1: Claude Code làm video từ A–Z | [`tap-04-lam-cung-claude-code/`](tap-04-lam-cung-claude-code/) | Video 60 giây "Vì sao pin điện thoại bị chai?" do Claude Code viết và dựng, kèm CLAUDE.md, hook, skill mẫu | ★☆☆ dễ, làm theo từng chặng |
-| **Tập 5** | Làm cùng Thiệt #2: Google Antigravity + Gemini 4 làm Shorts 9:16 không cần Terminal | [`tap-05-lam-cung-antigravity/`](tap-05-lam-cung-antigravity/) | Video Shorts dọc 9:16 (60 giây) chuẩn YouTube Shorts & Reels kèm AGENTS.md, `.agents/hooks.json`, skill `/lam-shorts-60s` | ★☆☆ dễ, có gói miễn phí |
-| **Tập 6** | Làm cùng Thiệt #3: Dùng Google Antigravity tự Edit Video quay thô (khỏi tốn $20 Claude) | [`tap-06-edit-video-antigravity/`](tap-06-edit-video-antigravity/) | Tự cắt khoảng lặng & câu nói vấp, đo nhịp video mẫu bằng số thiệt, chèn zoom + thẻ B-roll đồ họa chuẩn YouTube 16:9 (-16 LUFS) | ★☆☆ dễ, có gói miễn phí |
-| **Tập 7** | Làm cùng Thiệt #4: Cắm bộ Skill vào Google Antigravity $0 — Làm Phim Hoạt Hình 3D Kiểu Rick's Clips | [`tap-07-hoat-hinh-3d-antigravity/`](tap-07-hoat-hinh-3d-antigravity/) | Bộ Skill `/mo-style` (đo DNA nhịp + độ sáng) & `/dung-3d` ("Nhân vật 2D nét mực trong Thế giới 3D sơn cọ" bằng Three.js offline, -15 LUFS) | ★☆☆ dễ, có gói miễn phí |
+| **Tập 5** | Làm cùng Thiệt #2: Google Antigravity + Gemini 4 làm Shorts 9:16 không cần Terminal | [`tap-05-lam-cung-antigravity/`](tap-05-lam-cung-antigravity/) | Video Shorts dọc 9:16 (60 giây) chuẩn YouTube Shorts & Reels kèm AGENTS.md, `.agents/hooks.json`, skill `/lam-shorts-60s` | ★☆☆ dễ, chạy được trên gói Free (có hạn mức tuần) |
+| **Tập 6** | Làm cùng Thiệt #3: Dùng Google Antigravity tự Edit Video quay thô (khỏi tốn $20 Claude) | [`tap-06-edit-video-antigravity/`](tap-06-edit-video-antigravity/) | Tự cắt khoảng lặng & câu nói vấp, đo nhịp video mẫu bằng số thiệt, chèn zoom + thẻ B-roll đồ họa chuẩn YouTube 16:9 (-16 LUFS) | ★☆☆ dễ, chạy được trên gói Free (có hạn mức tuần) |
+| **Tập 7** | Làm cùng Thiệt #4: Cắm bộ Skill vào Google Antigravity (gói Free có hạn mức tuần) — Làm Phim Hoạt Hình 3D Kiểu Rick's Clips | [`tap-07-hoat-hinh-3d-antigravity/`](tap-07-hoat-hinh-3d-antigravity/) | Bộ Skill `/mo-style` (đo DNA nhịp + độ sáng) & `/dung-3d` ("Nhân vật 2D nét mực trong Thế giới 3D sơn cọ" bằng Three.js offline, -15 LUFS) | ★☆☆ dễ, chạy được trên gói Free (có hạn mức tuần) |
 
 Mỗi thư mục có file **README.md** riêng, hướng dẫn từng bước cho đúng tập đó.
 Thư mục `engine/` là phần máy dùng chung cho mọi tập: **không cần đụng tới**.
@@ -65,7 +65,7 @@ ai-lam-thiet-starter/
 ├── tap-04-lam-cung-claude-code/ ← TẬP 4: làm cùng Claude Code từng chặng, ra video 60 giây
 ├── tap-05-lam-cung-antigravity/ ← TẬP 5: làm Shorts 9:16 bằng Google Antigravity (không mở Terminal)
 ├── tap-06-edit-video-antigravity/ ← TẬP 6: tự edit video quay thô 16:9 bằng Google Antigravity ($0)
-├── tap-07-hoat-hinh-3d-antigravity/ ← TẬP 7: Skill mổ DNA + làm phim Hoạt hình 3D kiểu Rick's Clips bằng Antigravity ($0)
+├── tap-07-hoat-hinh-3d-antigravity/ ← TẬP 7: Skill mổ DNA + làm phim Hoạt hình 3D kiểu Rick's Clips bằng Antigravity (gói Free, có hạn mức tuần)
 ├── engine/                   ← máy dùng chung (không cần sửa)
 └── assets/fonts/             ← font Be Vietnam Pro (giấy phép OFL)
 ```

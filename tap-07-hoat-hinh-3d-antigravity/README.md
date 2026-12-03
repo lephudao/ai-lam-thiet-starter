@@ -1,6 +1,13 @@
-# Tập 7 · Bộ Skill Antigravity $0: Tự Dựng Bối Cảnh 3D & Làm Phim Shorts Kiểu Rick's Clips Cho Mọi Chủ Đề
+# Tập 7 · Bộ Skill Antigravity (chạy được trên gói Free): Tự Dựng Bối Cảnh 3D & Làm Phim Shorts Kiểu Rick's Clips Cho Mọi Chủ Đề
 
-Đi kèm video **Tập 07** của kênh **AI Làm Thiệt**. Mở thư mục này trong **Google Antigravity App** (giao diện **Knowledge Work** không cần mở cửa sổ dòng lệnh, chạy miễn phí trên `Gemini 4 Hydrogen` hoặc `Orchestrator`), bạn áp dụng được ngay phương pháp **"1-of-1 Flat Ink Stickmen in a Painted 3D World"** cho **bất kỳ ý tưởng câu chuyện nào của riêng bạn**:
+Đi kèm video **Tập 07** của kênh **AI Làm Thiệt**. Mở thư mục này trong **Google Antigravity App** (giao diện **Knowledge Work** không cần mở cửa sổ dòng lệnh, dùng được trên gói Free với `Gemini 4 Hydrogen`; chế độ `Orchestrator` cần gói trả phí), bạn áp dụng được ngay phương pháp **"1-of-1 Flat Ink Stickmen in a Painted 3D World"** cho **bất kỳ ý tưởng câu chuyện nào của riêng bạn**:
+
+> **Nói thiệt về chi phí (kiểm ngày 03/12/2026, nguồn `antigravity.google/docs/plans`):**
+> - Google Antigravity có gói **Free $0/tháng** dùng `Gemini 4 Hydrogen`, nhưng có **hạn mức theo tuần** (mức tiêu hao tính theo khối lượng việc của trợ lý, Google không công bố số lượt cụ thể). Dựng phim 3D tốn khá nhiều lượt: bạn có thể chạm trần giữa tuần và phải chờ làm mới, hoặc nâng gói **Google AI Pro**.
+> - `Gemini 4 Neon/Carbon` và chế độ `Orchestrator` cần gói trả phí.
+> - Tác giả **chưa đo** một phim 45 giây tốn bao nhiêu phần trăm hạn mức tuần của gói Free.
+> - Giọng đọc `Gemini` cần một key Google miễn phí (có giới hạn số lần gọi); giọng `Edge` mặc định không cần key.
+> - `Three.js` (kèm sẵn), `FFmpeg`, `Python`, `Node.js`, `HyperFrames` là công cụ miễn phí.
 
 - **Không bị khóa vào vài căn phòng mẫu cố định:** Phần lõi khó nhất (`Three.js` offline `655 KB`, ánh sáng điện ảnh `ACESFilmic`, nhân vật nét mực đi bộ & cầm đạo cụ, phụ đề bật nảy `2–4` chữ viền mực dày, màn tròn `Ink-Circle Iris`, chuẩn hóa âm thanh `-15 LUFS`) đã được khóa an toàn trong máy dựng; còn tệp **`boi_canh_rieng.js`** mở hoàn toàn để trợ lý AI **tự lắp ráp bối cảnh 3D mới tinh** khớp 100% câu chuyện của bạn (quán cà phê, phòng ngủ, ngân hàng, lớp học, bệnh viện, hầm ngầm...).
 - **Tự kiểm bằng bảng QA 16 khung trước khi xuất:** Lệnh `--xem` tự chụp 16 mốc đầu–cuối của mọi cú lia máy ghép thành bảng `out/anh-nhap-3d/qa_sheet_16_khung.jpg` để AI tự bắt lỗi che mặt hay lệch đạo cụ trước khi kết xuất MP4.
