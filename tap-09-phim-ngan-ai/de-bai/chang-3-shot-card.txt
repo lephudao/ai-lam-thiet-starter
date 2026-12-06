@@ -1,0 +1,15 @@
+Chặng 3: viết shot card cho từng shot để dán vào Google Flow.
+
+Đọc 4 file: kich_ban.md, characters.md, scenes.md (5 ảnh bối cảnh mình đã tạo trên Flow, đúng tên) và shot_card_mau.md (khuôn thẻ + luật viết thẻ).
+
+Viết file film_shots.md gồm 11 thẻ theo đúng khuôn, đúng thứ tự shot 1 → 9b.
+
+Ràng buộc:
+1. Flow giờ chỉ còn 2 máy quay: Veo 3.1 Lite và Omni 1.2 Flash. Giữ nguyên shot nào dùng máy nào như kịch bản.
+2. Veo Lite chỉ quay 4, 6 hoặc 8 giây: chọn độ dài gần nhất mà không ngắn hơn kịch bản, rồi ghi đoạn "Giữ" đúng số giây kịch bản cần. Omni dùng đúng số giây trong kịch bản.
+3. Mỗi thẻ có tag [Scene: …] theo bảng trong scenes.md. Ai thấy mặt hoặc thấy tay thì kéo [Character: ba_sau] hoặc [Character: nam_re], kèm dòng COSTUME LOCK chép từ characters.md. Bàn tay người vợ ở shot 4a không phải nhân vật: tả bằng chữ.
+4. Với mỗi câu thoại, chạy lệnh python3 namky_phonetic_hint.py "<câu thoại>" rồi dán đúng dòng Delivery nó in ra vào thẻ.
+5. Shot 7: ảnh hien_lu đang có nút lá chuối và rãnh đất khô. Prompt phải giữ rãnh khô cho tới khi bà rút nút, nước chỉ rỉ ra sau đó.
+6. Đầu file có bảng tóm tắt 11 shot (máy, số giây, credit) và tổng credit cho 1 lượt quay đủ. Giá: Veo Lite tính 5 credit một clip, Omni tính 3 credit mỗi giây.
+
+Làm luôn, không cần hỏi lại. Xong thì in bảng tóm tắt ra đây.

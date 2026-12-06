@@ -1,0 +1,6 @@
+Giờ chuyển hồ sơ 2 nhân vật chính trong kich_ban.md (bà Sáu, Năm) thành nội dung mình dán thẳng vào Google Flow, tab Nhân vật. Ghi ra file characters.md, mỗi nhân vật gồm 4 phần:
+1. Tên nhân vật: không dấu, ngắn, viết thường (ví dụ ba_sau).
+2. Mô tả để tạo hình, bằng tiếng Anh, 50–90 từ: tuổi, dáng, khuôn mặt, tóc, nét tính cách hiện trên mặt. Ảnh toàn thân đứng thẳng, nhìn vào máy, phông trơn màu xám nhạt, ánh sáng ban ngày trung tính. Kết bằng dòng COSTUME LOCK liệt kê đúng trang phục trong kịch bản, ghi rõ "BAREFOOT — no shoes, no sandals".
+3. Giọng: chọn 1 giọng gốc của Flow hợp giới tính và tuổi (nam: Achird, Alnilam, Algieba, Algenib, Charon; nữ: Aoede, Achernar, Despina, Callirrhoe, Gacrux). Viết chỉ dẫn tiếng Anh cho ô "Tùy chỉnh đặc điểm giọng nói": tuổi, chất giọng, tốc độ vừa phải, giọng miền Tây Nam Bộ (v, gi, d đọc thành y; -n đọc thành -ng; -t đọc thành -c; dấu hỏi và ngã đọc như nhau), không dùng "nhé", "ạ", "vâng".
+4. Hội thoại mẫu: 1 câu tiếng Việt giọng Nam Kỳ, tối đa 120 ký tự, đúng tính cách nhân vật, để bấm Xem trước nghe thử giọng.
+Không làm hồ sơ cho người vợ, vì trong phim chỉ thấy bàn tay.

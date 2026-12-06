@@ -1,0 +1,8 @@
+Mình soát kich_ban.md theo luật quay trên Flow. Sửa giúp 6 chỗ:
+1. Shot 2: bỏ động tác phun bã trầu, bà chỉ nhai trầu.
+2. Shot 3: bỏ tiếng "hự". Shot câm thì không có tiếng người.
+3. Shot 4: 3 người trong cảnh đêm có thoại rất dễ hỏng. Tách thành 4a: Năm và bàn tay vợ, có thoại (Omni, 6 giây); 4b: bà Sáu đứng một mình ngoài hiên tối, lặng lẽ nghe rồi quay đi (Veo, 5 giây).
+4. Shot 7: không gọi là POV của Năm, chỉ là cắt cảnh về nhà. Ghi chú thêm: ảnh bối cảnh dùng cho shot này không được có sẵn nước đang chảy.
+5. Shot 9 quá nhiều việc cho 10 giây. Tách thành 9a: bà gỡ nón, đội cho Năm, nói câu chốt (Omni, 8 giây); 9b: Năm đội nón, vác đòn gánh bước ra bến, chỉ một người (Veo, 6 giây).
+6. Hồ sơ bà Sáu: bỏ "miệng đỏ màu trầu".
+Cập nhật lại bảng shot, phân bổ máy quay và phần tự kiểm.

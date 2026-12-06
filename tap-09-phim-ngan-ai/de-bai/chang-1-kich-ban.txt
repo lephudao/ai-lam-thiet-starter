@@ -1,0 +1,20 @@
+Bạn là biên kịch phim ngắn dọc (micro drama) về miền Tây Nam Bộ xưa. Giúp mình viết kịch bản 1 tập phim 9:16 dài 60–90 giây. Phim sẽ quay bằng Google Flow: Veo 3.1 Lite cho cảnh câm, Gemini Omni 1.2 Flash cho cảnh có thoại.
+
+Ý tưởng: Bà Sáu (khoảng 60 tuổi) bắt chàng rể mới tên Năm (khoảng 28 tuổi) gánh nước đổ đầy cái lu đầu hiên mỗi sáng, mà đổ hoài không đầy. Năm tức, tính bỏ về. Cú lật: bà biết lu nứt đáy từ đầu. Bà thử xem rể có than với vợ không, còn nước rỉ ra thì tưới luống rau của cả nhà. Kết: bà trao chiếc nón lá của chồng mình cho Năm và nói "Rể nhà này rồi nghen."
+
+Trước khi viết, hỏi mình tối đa 3 câu để chốt những chỗ còn mơ hồ. Chờ mình trả lời rồi mới viết.
+
+Luật:
+1. Show, don't tell: khoảng 80% hành động và góc máy, 20% thoại. 8–9 shot, mỗi shot 4–10 giây.
+2. 3 giây đầu của shot 1 phải có xung đột hoặc câu hỏi, không mở bằng cảnh đẹp đứng yên.
+3. Thoại tiếng Việt giọng Nam Kỳ (má, ba, vô, hổng, nghen, dạ, tui, bây, ổng, bả). Mỗi shot tối đa 1 người nói, mỗi câu ≤ 20 âm tiết, ≤ 2,2 âm tiết/giây. Không dùng "nhé", "ạ", "vâng".
+4. Kết phải thỏa mãn: cú lật được giải thích bằng hình, người xem hiểu vì sao bà làm vậy.
+5. Thời xưa tả bằng vật thể (nhà lá, cột gỗ, lu sành, đòn gánh, nón lá, áo bà ba, chân đất). Không ghi năm hay địa danh lên hình.
+6. Không chữ trên đạo cụ, không trẻ em, không cảnh chết, máu, ma quỷ.
+7. Mỗi shot ghi máy quay: Veo nếu câm và chỉ có 1 người hoặc đồ vật; Omni nếu có thoại hoặc từ 2 người thấy mặt trở lên.
+
+Xuất ra file kich_ban.md gồm:
+- Tên phim + logline 1 câu.
+- Hồ sơ 2 nhân vật: tuổi, dáng, tóc, trang phục cố định (ghi rõ chân đất), tính cách, cách xưng hô.
+- Bảng shot: số shot | giây | cỡ cảnh + góc máy | hành động | thoại (ai nói) | âm thanh | máy quay.
+- Cuối file: tổng thời lượng, số shot Veo/Omni, và số âm tiết của từng câu thoại để tự kiểm luật 3.
