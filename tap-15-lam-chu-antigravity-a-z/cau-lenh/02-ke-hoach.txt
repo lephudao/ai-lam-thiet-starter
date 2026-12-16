@@ -1,0 +1,5 @@
+/plan Viết file SPEC.md (tiếng Việt, tối đa 1 trang) cho một hệ thống mình sắp làm:
+
+Mỗi sáng, hệ thống tự soạn sẵn 3 bài nháp cho trang Facebook "AI Làm Thiệt" (kênh dạy dùng AI vào việc thiệt). Đầu vào là file y-tuong.md, mỗi dòng một ý tưởng hoặc một link kèm một câu ghi chú. Mỗi bài nháp gồm: nội dung bài đăng, một câu mô tả ảnh để vẽ ảnh, và kịch bản video Short 30 giây. Mình duyệt từng bài rồi tự đăng tay; hệ thống không bao giờ tự đăng.
+
+SPEC.md cần nói rõ: đầu vào, đầu ra, các bước chạy, cấu trúc thư mục, luật văn phong của trang, cách mình duyệt, lịch chạy mỗi sáng, và thế nào là "xong". Chỉ viết SPEC.md, chưa viết code.

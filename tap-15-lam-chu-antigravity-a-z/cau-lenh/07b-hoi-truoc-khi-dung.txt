@@ -1,0 +1,1 @@
+Skill hyperframes của dự án này nằm ở thư mục nào? Đọc SKILL.md rồi nói mình biết: khi nào nó được gọi, và nó xin gửi thông tin gì ra ngoài không.

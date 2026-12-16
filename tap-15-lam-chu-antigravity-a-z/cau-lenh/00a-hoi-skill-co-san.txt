@@ -1,0 +1,1 @@
+Chỉ liệt kê các skill có sẵn (built-in) của Antigravity, bỏ qua skill mình tự cài. Mỗi skill một dòng: tên và một câu nói nó làm gì.

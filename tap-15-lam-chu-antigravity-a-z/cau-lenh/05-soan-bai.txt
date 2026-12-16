@@ -1,0 +1,1 @@
+Chạy hệ thống theo SPEC.md cho hôm nay: đọc y-tuong.md, chọn 3 ý chưa làm, soạn 3 bài nháp (bài đăng + ảnh + kịch bản Short) vào nhap/<ngày hôm nay>/, rồi làm trang nhap/<ngày hôm nay>/duyet.html để mình duyệt. Viết bài luôn dùng skill giong-ai-lam-thiet. Ảnh tạo bằng công cụ tạo ảnh có sẵn. Không đăng gì lên đâu cả. Xong thì liệt kê các file đã tạo và chỗ nào chưa làm được.

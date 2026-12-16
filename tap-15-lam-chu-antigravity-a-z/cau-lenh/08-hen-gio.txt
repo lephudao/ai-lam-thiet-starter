@@ -1,0 +1,4 @@
+/automation 06:30 mỗi sáng, giờ Việt Nam (Asia/Ho_Chi_Minh). Tên lịch: "Soạn 3 bài nháp AI Làm Thiệt".
+Việc mỗi lần chạy: làm trong thư mục <ĐƯỜNG DẪN THƯ MỤC DỰ ÁN CỦA BẠN>. Đọc SPEC.md và AGENTS.md, rồi chạy hệ thống cho ngày hôm đó: lấy 3 ý [ ] đầu tiên trong y-tuong.md, soạn 3 bài nháp (bài đăng + ảnh + kịch bản Short) vào nhap/<ngày hôm đó>/, làm trang duyet.html, dùng skill giong-ai-lam-thiet, tạo ảnh bằng công cụ có sẵn. Chỉ soạn nháp, không đăng gì. Không có người ngồi máy nên đừng hỏi lại; chỗ chưa làm được thì ghi vào bao-cao.md.
+Kết quả phải có: nhap/<ngày hôm đó>/duyet.html.
+Quyền cần ghi sẵn: đọc và ghi thư mục <ĐƯỜNG DẪN THƯ MỤC DỰ ÁN CỦA BẠN>; các lệnh mkdir, date, ls, wc, grep, cp, sips; đọc web youtube.com, youtu.be, github.com, huggingface.co.

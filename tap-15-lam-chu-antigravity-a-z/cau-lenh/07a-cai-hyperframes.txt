@@ -1,0 +1,1 @@
+npx --yes skills add heygen-com/hyperframes --skill hyperframes --agent antigravity -p -y --copy
