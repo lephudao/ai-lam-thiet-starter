@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -29,6 +30,10 @@ _ensure_venv()
 
 WHISPER_CLI = os.environ.get("WHISPER_CLI") or shutil.which("whisper-cli") or "whisper-cli"
 WHISPER_MODEL = Path(os.environ.get("WHISPER_MODEL", Path.home() / ".cache/hyperframes/whisper/models/ggml-small.bin"))
+# Video mẫu đi kèm bộ code. Thay video mẫu khác thì cập nhật lại 2 số này.
+SAMPLE_WORDS_NAME = "quay_tho.words.json"
+SAMPLE_VIDEO_BYTES = 2658286
+SAMPLE_VIDEO_SHA256 = "e4ca87c383a39df0534c59cf97daac8d75c75285dc1cccc909500a596e79d85c"
 RETAKE_MARKERS = ("ủa khoan", "khoan đã", "lộn mục", "lộn nút", "lộn rồi", "nhầm số", "nói nhầm", "nói lại", "đọc lại")
 PAUSE_SPLIT_S = 0.55
 PAD_IN_S, PAD_OUT_S = 0.08, 0.12
@@ -62,9 +67,15 @@ def detect_silences(src: Path, min_dur: float = 0.45) -> list[dict]:
     return out
 
 
+def is_sample_video(src: Path) -> bool:
+    # So dung lượng trước để khỏi đọc hết một file quay dài vài GB.
+    return src.stat().st_size == SAMPLE_VIDEO_BYTES and hashlib.sha256(src.read_bytes()).hexdigest() == SAMPLE_VIDEO_SHA256
+
+
 def extract_words(src: Path, cache_dir: Path) -> list[dict]:
     fallback = src.with_suffix(".words.json")
-    if shutil.which(WHISPER_CLI) and WHISPER_MODEL.exists():
+    has_cli, has_model = bool(shutil.which(WHISPER_CLI)), WHISPER_MODEL.exists()
+    if has_cli and has_model:
         wav16 = cache_dir / "audio_16k.wav"
         prefix = cache_dir / "whisper_vi"
         subprocess.run(
@@ -82,9 +93,15 @@ def extract_words(src: Path, cache_dir: Path) -> list[dict]:
             words.append({"w": t, "t0": round(seg["offsets"]["from"] / 1000.0, 3), "t1": round(seg["offsets"]["to"] / 1000.0, 3)})
         if words:
             return words
-    if fallback.exists():
+    # Người dùng thường chép đè video của mình lên quay_tho.mp4, lúc đó lời có sẵn vẫn là của video mẫu.
+    if fallback.exists() and (fallback.name != SAMPLE_WORDS_NAME or is_sample_video(src)):
         return json.loads(fallback.read_text(encoding="utf-8"))
-    raise RuntimeError(f"Cần cài whisper-cli + {WHISPER_MODEL} hoặc có sẵn {fallback.name}")
+    if has_cli and has_model:
+        raise RuntimeError(f"whisper-cli không nghe được lời nào trong {src.name}. Kiểm tra lại video có tiếng nói không.")
+    missing = " và ".join(
+        name for name, ok in (("whisper-cli", has_cli), (f"file model {WHISPER_MODEL}", has_model)) if not ok
+    )
+    raise RuntimeError(f"Chưa bóc lời được {src.name} vì thiếu {missing}. Cách cài: mục 8 trong HUONG-DAN-CAI-DAT.md.")
 
 
 def group_utterances(words: list[dict], raw_dur: float, silences: list[dict] | None = None) -> list[dict]:
@@ -136,9 +153,15 @@ def main() -> int:
         return 1
     out_dir = HERE / "nhap"
     out_dir.mkdir(parents=True, exist_ok=True)
+    dst = out_dir / "ban_boc_tho.json"
+    dst.unlink(missing_ok=True)  # bóc lời lỗi thì không để bước dựng dùng nhầm bản của video trước
     dur, lufs = probe_duration_and_lufs(src)
     silences = detect_silences(src)
-    words = extract_words(src, out_dir)
+    try:
+        words = extract_words(src, out_dir)
+    except RuntimeError as err:
+        print(err, file=sys.stderr)
+        return 1
     segs = group_utterances(words, dur, silences)
     kept_dur = round(sum(s["dur"] for s in segs if not s["goi_y_bo"]), 2)
     silence_total = round(sum(s["dur"] for s in silences if s["dur"] >= PAUSE_SPLIT_S), 2)
@@ -152,7 +175,6 @@ def main() -> int:
         "estimated_clean_duration_s": kept_dur,
         "silences": silences, "segments": segs,
     }
-    dst = out_dir / "ban_boc_tho.json"
     dst.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Đã bóc {src.name} ({dur}s, âm lượng gốc {lufs} LUFS) -> {dst.relative_to(HERE)}")
     print(f"  • Phát hiện {report['silence_count']} khoảng lặng >= {PAUSE_SPLIT_S}s (tổng {silence_total}s)")
