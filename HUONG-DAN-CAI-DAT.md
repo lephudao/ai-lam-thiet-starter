@@ -109,6 +109,82 @@ Giọng Edge (mặc định) miễn phí và không cần key. Giọng Gemini ng
 
 ---
 
+## 8. (Tập 6, khi dùng video của riêng bạn) whisper-cli
+
+**whisper-cli** nghe file quay thô và ghi lại từng chữ kèm mốc giây, nhờ vậy trợ lý biết cắt ở đâu. Công cụ miễn phí, chạy ngay trên máy bạn, không cần key.
+
+Chỉ chạy thử video mẫu của tập 6 thì **bỏ qua mục này**: bộ code đã kèm sẵn lời thoại của video mẫu.
+
+### Bước 1. Cài whisper-cli
+
+**macOS** (cần Homebrew, xem mục 3):
+```
+brew install whisper.cpp
+```
+
+**Windows:** cài qua Scoop. Mở PowerShell bình thường, **không** chọn "Run as administrator", rồi dán lần lượt từng dòng:
+```
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+irm get.scoop.sh | iex
+scoop install whisper-cpp
+```
+Máy có Scoop rồi thì chỉ cần dòng cuối.
+
+Đóng terminal, mở lại, rồi kiểm tra:
+```
+whisper-cli --version
+```
+Thấy dòng `whisper.cpp version: ...` là được.
+
+### Bước 2. Tải file model (khoảng 490 MB)
+
+whisper-cli cần thêm một file model để nghe được tiếng Việt. Phải đặt đúng thư mục dưới đây thì bộ code mới tìm thấy.
+
+**macOS:**
+```
+mkdir -p ~/.cache/hyperframes/whisper/models
+curl -L -o ~/.cache/hyperframes/whisper/models/ggml-small.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin
+```
+
+**Windows (PowerShell):**
+```
+mkdir "$HOME\.cache\hyperframes\whisper\models" -Force
+curl.exe -L -o "$HOME\.cache\hyperframes\whisper\models\ggml-small.bin" https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin
+```
+
+Kiểm tra dung lượng:
+```
+ls -l ~/.cache/hyperframes/whisper/models/ggml-small.bin
+```
+(Windows: `dir "$HOME\.cache\hyperframes\whisper\models"`.) Thấy số `487601967` là tải đủ. Số nhỏ hơn là tải dở, chạy lại lệnh `curl`.
+
+### Bước 3. Chạy thử với video của bạn
+
+Chép video của bạn vào `nguyen-lieu/quay_tho.mp4` (đè lên video mẫu). Mở terminal trong thư mục `tap-06-edit-video-antigravity`:
+```
+python3 loc_video_tho.py
+```
+(Windows: `python loc_video_tho.py`.) Màn hình hiện đúng những câu bạn nói trong video là xong. Giờ quay lại Antigravity, dán câu nhắc như bình thường.
+
+### Gặp lỗi?
+
+| Bạn thấy | Cách sửa |
+|---|---|
+| `Chưa bóc lời được ... vì thiếu whisper-cli` | Làm lại bước 1, nhớ đóng terminal rồi mở lại. |
+| `Chưa bóc lời được ... vì thiếu file model` | Làm lại bước 2, xem file có nằm đúng thư mục không. |
+| `whisper-cli không nghe được lời nào` | Mở video lên nghe thử, có thể file quay bị mất tiếng. |
+| `command not found` hoặc `is not recognized` | Đóng terminal, mở lại. Vẫn lỗi thì cài lại bước 1. |
+| Terminal nhận `whisper-cli` nhưng Antigravity báo thiếu | Thoát hẳn Antigravity rồi mở lại để nó nhận công cụ mới. |
+
+> Model này nghe tiếng Việt khá ổn nhưng hay sai từ tiếng Anh, ví dụ "Full HD" có thể thành "phu nát đe". Mốc cắt vẫn dùng được, còn phụ đề `.srt` thì nhớ đọc lại trước khi đăng.
+
+**Nhờ trợ lý cài giùm:** mở thư mục bộ code trong Antigravity hoặc Claude Code, rồi dán:
+```
+Máy mình là [macOS/Windows]. Đọc mục 8 trong HUONG-DAN-CAI-DAT.md, kiểm tra giùm mình đã có whisper-cli và file ggml-small.bin đúng thư mục chưa. Thiếu cái nào thì cài giùm, xong chạy lệnh kiểm tra cho mình xem.
+```
+
+---
+
 ## Bật môi trường Python của bộ code (mỗi lần mở terminal mới)
 
 Trong thư mục bộ code (thư mục có README.md):
