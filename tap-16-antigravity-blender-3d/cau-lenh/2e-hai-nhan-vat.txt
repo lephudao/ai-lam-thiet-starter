@@ -1,0 +1,2 @@
+Đưa ‹nhan-vat-a.blend› và ‹nhan-vat-b.blend› vào một cảnh mới ‹quầy cà phê buổi sáng›. Chuyện ‹16› giây, ‹bốn› cú máy: ‹kể từng cú theo giây›.
+Lượt này chưa làm chuyển động. Đặt máy quay, tạo tư thế cho tám khung chính rồi xuất 640x360. Nét mặt phải đọc được ngay, hai nhân vật nhìn đúng vào nhau, không xuyên nhau.

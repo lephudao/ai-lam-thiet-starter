@@ -1,0 +1,1 @@
+Tạo một ảnh mẫu 16:9: ‹phin nhôm Việt Nam có đĩa lót, hai quai nhỏ, nắp có núm›, đặt trên ‹ly thủy tinh, dưới đáy có lớp sữa đặc, trên là cà phê đen›, ‹mặt bàn gỗ sậm›, ánh đèn ấm từ bên trái, nền tối, kiểu ảnh quảng cáo. Không có chữ. Lưu vào thư mục này, giữ nguyên đuôi ảnh, đừng dùng Terminal.

@@ -1,0 +1,6 @@
+Mở lại file ban-2.blend. Làm chuyển động cho quảng cáo dài 10 giây, 24 hình một giây, 240 khung. Giữ nguyên hình dáng, vật liệu và đèn.
+- Giây 0 tới 3: ‹máy quay cận giọt cà phê. Giọt lớn dần rồi rơi xuống mặt cà phê, có gợn sóng nhẹ›.
+- Giây 3 tới 7: ‹máy quay lùi ra, vòng chậm quanh phin chừng một phần tám vòng›.
+- Giây 7 tới 10: máy quay đứng yên, món nằm lệch trái. Bên phải hiện dòng chữ 3D "‹Cà Phê Chú Bảy›", dưới là dòng nhỏ "‹Nhỏ từng giọt›". Chữ tiếng Việt phải đủ dấu. Mép bàn phải nằm ngang trong khung hình.
+
+Chưa xuất phim. Chỉ xuất 6 khung nhỏ 640x360, 16 mẫu, ở các giây 0, 2, 4, 6, 8, 9.5, rồi mở ra coi và tự sửa tối đa hai lượt. Xong lưu phim.blend, cài sẵn phần xuất 1280x720, 64 mẫu, card đồ họa, ghi ra từng ảnh trong thư mục khung/. Chỉ dùng MCP blender, không dùng Terminal.

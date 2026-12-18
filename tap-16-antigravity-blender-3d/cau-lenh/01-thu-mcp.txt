@@ -1,0 +1,1 @@
+Dùng MCP blender đang nối với cửa sổ Blender trên máy mình. Xóa khối vuông mặc định, đặt một quả cầu nhẵn màu vàng lên một mặt bàn gỗ, rồi chụp lại khung nhìn 3D và nói cho mình biết bạn thấy gì. Chỉ dùng công cụ của MCP blender.

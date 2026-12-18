@@ -1,0 +1,1 @@
+Mở ‹nhan-vat.glb› trong Blender qua MCP blender. Gộp các đỉnh trùng nhau trước, rồi giảm còn khoảng 260 nghìn mặt, giữ đầu và bàn tay nhiều chi tiết hơn. Tính trên đỉnh thì dùng numpy, cấm vòng lặp lồng nhau. Giữ ảnh màu, lưu thành nhan-vat-nhe.blend.

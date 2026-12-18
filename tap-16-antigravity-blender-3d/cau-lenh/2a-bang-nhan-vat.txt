@@ -1,0 +1,7 @@
+Xem ‹ban-2.png› trong thư mục này. Tạo một bảng nhân vật 16:9, biến chính món đó thành nhân vật hoạt hình 3D dễ thương tên ‹Phin Nhỏ›:
+- Giữ nguyên dáng và chất liệu của món. ‹Đĩa lót như cái váy xòe, nắp có núm là cái nón.›
+- Hai mắt tròn to có mí, miệng nhỏ, tay chân ngắn, bàn tay ba ngón.
+- Ba góc: trước, nghiêng ba phần tư, bên hông. Ba nét mặt: ‹vui, hoảng hốt, nhịn hắt xì›.
+- Kiểu phim hoạt hình 3D chiếu rạp, ánh sáng ấm, nền kem trơn, không chữ. Không giống nhân vật có sẵn của hãng nào.
+
+Chỉ tạo ảnh, chưa dựng 3D. Đừng dùng Terminal.

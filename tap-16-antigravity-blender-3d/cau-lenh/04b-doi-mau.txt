@@ -1,0 +1,1 @@
+Đổi màu đúng một món: ‹thân phin, nắp, quai và đĩa lót sang nhôm sơn màu đỏ đô›. Không đụng tới bất cứ thứ gì khác. Chỉ dùng MCP blender, không dùng Terminal. Xuất một khung ra ban-3-do.png, lưu ban-3-do.blend.

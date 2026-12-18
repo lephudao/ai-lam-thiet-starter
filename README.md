@@ -16,6 +16,7 @@ Code thiệt mà kênh **AI Làm Thiệt** dùng trong video, chia theo từng t
 | **Tập 7** | Làm cùng Thiệt #4: Cắm bộ Skill vào Google Antigravity (gói Free có hạn mức tuần) — Làm Phim Hoạt Hình 3D Kiểu Rick's Clips | [`tap-07-hoat-hinh-3d-antigravity/`](tap-07-hoat-hinh-3d-antigravity/) | Bộ Skill `/mo-style` (đo DNA nhịp + độ sáng) & `/dung-3d` ("Nhân vật 2D nét mực trong Thế giới 3D sơn cọ" bằng Three.js offline, -15 LUFS) | ★☆☆ dễ, chạy được trên gói Free (có hạn mức tuần) |
 | **Tập 9** | Làm phim ngắn AI giọng Nam Kỳ trên Google Flow: 5 chặng, từ kịch bản tới CapCut | [`tap-09-phim-ngan-ai/`](tap-09-phim-ngan-ai/) | Đề bài Claude cho từng chặng, hồ sơ nhân vật mẫu (giọng Nam Kỳ), khuôn shot card + bảng chọn Veo/Omni có credit đo thiệt, công cụ mồi phát âm `namky_phonetic_hint.py` | ★★☆ vừa, cần credit Google Flow (phim mẫu 119 credit) |
 | **Tập 15** | Làm chủ Google Antigravity từ A–Z: dự án thiệt 8 bước | [`tap-15-lam-chu-antigravity-a-z/`](tap-15-lam-chu-antigravity-a-z/) | Hệ thống tới giờ tự soạn 3 bài nháp Facebook và trang duyệt: mọi câu lệnh trong tập + SPEC.md, AGENTS.md, SKILL.md, y-tuong.md mẫu | ★☆☆ dễ, mình quay trên gói Google AI Ultra (có phí) |
+| **Tập 16** | Antigravity + Blender: làm quảng cáo và phim hoạt hình 3D | [`tap-16-antigravity-blender-3d/`](tap-16-antigravity-blender-3d/) | Nối Antigravity với add-on MCP chính chủ của Blender, mọi câu lệnh của quảng cáo 10 giây và phim Phin Nhỏ, cài Pixal3D trên Mac, gắn xương Rigify 6 bước | ★★☆ vừa, mình quay trên gói Google AI Ultra (có phí); nhân vật người cần máy mạnh |
 
 Mỗi thư mục có file **README.md** riêng, hướng dẫn từng bước cho đúng tập đó.
 Thư mục `engine/` là phần máy dùng chung cho mọi tập: **không cần đụng tới**.
@@ -69,6 +70,7 @@ ai-lam-thiet-starter/
 ├── tap-06-edit-video-antigravity/ ← TẬP 6: tự edit video quay thô 16:9 bằng Google Antigravity ($0)
 ├── tap-07-hoat-hinh-3d-antigravity/ ← TẬP 7: Skill mổ DNA + làm phim Hoạt hình 3D kiểu Rick's Clips bằng Antigravity (gói Free, có hạn mức tuần)
 ├── tap-09-phim-ngan-ai/       ← TẬP 9: làm phim ngắn AI giọng Nam Kỳ trên Google Flow (mẫu đề bài, nhân vật, shot card)
+├── tap-16-antigravity-blender-3d/ ← TẬP 16: Antigravity + Blender làm quảng cáo và phim hoạt hình 3D (câu lệnh, Pixal3D, Rigify)
 ├── engine/                   ← máy dùng chung (không cần sửa)
 └── assets/fonts/             ← font Be Vietnam Pro (giấy phép OFL)
 ```

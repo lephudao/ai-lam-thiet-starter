@@ -1,0 +1,8 @@
+Nhìn ảnh mẫu rồi dựng lại bằng hình khối 3D trong Blender, qua MCP blender. Xóa cảnh cũ trước.
+- Món chính phải đủ các phần: ‹đĩa lót, thân phin, hai quai nhỏ, nắp có núm›.
+- Đặt tên tiếng Việt không dấu cho từng món, ví dụ ‹Phin_Than, Phin_Nap, Ly, Sua_Dac, Ca_Phe, Ban›.
+- Đặt máy quay thấy trọn món, có đèn giống ảnh mẫu.
+- Chụp khung nhìn, so với ảnh mẫu, tự sửa tối đa hai lượt.
+- Dùng Cycles, bật card đồ họa, 64 mẫu, có khử nhiễu. Xuất đúng một khung 1280x720 ra ban-1.png, rồi lưu ban-1.blend, cùng thư mục này.
+
+Không tải mô hình ở ngoài, không dùng dịch vụ trả phí, không dùng Terminal. Xong thì nói ngắn gọn: món nào chưa giống ảnh mẫu.

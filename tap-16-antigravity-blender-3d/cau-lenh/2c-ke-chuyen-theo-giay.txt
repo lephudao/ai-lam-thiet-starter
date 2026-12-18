@@ -1,0 +1,9 @@
+Mở nhan-vat.blend, làm một cảnh hài 12 giây, 24 hình một giây, không lời:
+- Giây 0 tới 2: ‹đứng nhún nhẹ, chớp mắt, nhìn quanh, vui vẻ›.
+- Giây 2 tới 4: ‹hạt bụi bay xuống trước mặt, mắt nhìn theo, hơi lé›.
+- Giây 4 tới 7: ‹nhịn hắt xì, má phồng, nắp rung càng lúc càng nhanh. Khựng lại một nhịp, mở một mắt, tưởng hết rồi›.
+- Giây 7 tới 8: ‹HẮT XÌ, người gập ra trước, nắp bắn lên khỏi khung hình›.
+- Giây 8 tới 12: ‹ngơ ngác nhìn lên, nắp rơi úp lệch trên đầu, cười ngượng›.
+
+Lấy đà trước, co giãn khi mạnh, vào ra êm, có nhịp nghỉ. Chân không trượt. Vật rơi phải nhanh dần và dừng gắt.
+Chưa xuất bản đẹp. Xuất nháp 640x360 bằng EEVEE, mỗi lượt 48 khung. Coi lại ít nhất 12 khung, tự sửa tối đa hai lượt.

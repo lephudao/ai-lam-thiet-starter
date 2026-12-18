@@ -1,0 +1,6 @@
+Giữ nguyên hình dáng, máy quay và vị trí mọi món. Chỉ sửa đúng ba chỗ:
+1. ‹Đèn gắt quá, phin bị cháy sáng trắng. Giảm đèn cho tới khi thấy rõ vân nhôm xước, giống ảnh mẫu.›
+2. ‹Giọt cà phê đang kéo thành một sợi dài. Làm thành một giọt tròn nhỏ đang rơi.›
+3. ‹Mặt bàn đang sáng hơn ảnh mẫu. Làm gỗ sậm lại, vân gỗ rõ hơn.›
+
+Chỉ dùng MCP blender, không dùng Terminal. Xuất một khung cùng cài đặt cũ ra ban-2.png, lưu ban-2.blend. Cuối cùng liệt kê mọi món bạn đã đụng tới, kể cả món mình không dặn.

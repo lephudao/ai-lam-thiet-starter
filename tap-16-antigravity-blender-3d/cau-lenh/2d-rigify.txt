@@ -1,0 +1,4 @@
+Gắn xương ‹nhân vật› bằng Rigify có sẵn trong Blender, không tự chế khung xương. Thêm Human Meta-Rig, bỏ phần mặt, đặt từng khớp vào giữa tay, chân, ngón trên lưới, rồi bấm Generate Rig.
+Lưới từ AI bị lỗi nên đừng bám da thẳng vào nó. Nhân một bản, chạy Voxel Remesh 5 mm cho kín, bám da tự động vào bản đó, rồi chuyển trọng số sang lưới gốc bằng Data Transfer.
+Áo và bụng không được chạy theo cánh tay: giảm trọng số tay ở phía trong nách. Ngón tay phải gập vào lòng bàn tay khi xoay trục X chiều dương.
+Thử bốn tư thế: dang ngang, giơ cao, gập khuỷu, chống nạnh. Xuất hình từng tư thế, tự coi vai, nách, cổ tay, ngón tay, sai thì sửa trước khi lưu.

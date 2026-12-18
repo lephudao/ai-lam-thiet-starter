@@ -1,0 +1,6 @@
+Dựng ‹Phin Nhỏ› trong Blender qua MCP blender. Mở ‹ban-2.blend›, dùng lại bộ ‹phin› đã có, lưu thành file mới nhan-vat.blend. Bảng nhân vật là ‹bang-nhan-vat.jpg›.
+- Thêm mắt (lòng trắng, tròng, con ngươi, đốm sáng), mí trên dưới, lông mày, miệng, hai tay, hai chân. Mắt và miệng ôm theo mặt cong, không lơ lửng.
+- Làm khung xương điều khiển được: cả người nhún, nghiêng, co giãn; ‹nắp bật và xoay›; mí nhắm mở; con ngươi đảo; mày lên xuống; miệng cười, há, mím; má phồng; tay chân gập.
+- So với bảng nhân vật, tự sửa tối đa ba lượt. Xuất ba khung 960x540, mỗi khung một nét mặt.
+
+Mỗi lệnh dưới 2 phút, lưu file sau mỗi bước. Không tải mô hình ngoài, không dùng Terminal. Xong thì nói chỗ nào còn xấu.
