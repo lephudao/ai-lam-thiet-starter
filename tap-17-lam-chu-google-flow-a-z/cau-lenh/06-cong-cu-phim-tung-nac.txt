@@ -1,0 +1,1 @@
+Làm công cụ tên Phim Từng Nấc. Để làm gì: cho clip chạy từng nấc như phim tĩnh vật. Đưa vô: một clip video lấy trong dự án. Nút: một thanh trượt số khung mỗi giây, từ 4 tới 24, mặc định 12. Ra: clip mới chạy đúng số khung đó, đặt cạnh bản gốc để so, có nút lưu về dự án. Luật phải giữ: không đổi màu, không đổi khổ hình, không đổi độ dài, giữ nguyên tiếng. Giao diện tiếng Việt.

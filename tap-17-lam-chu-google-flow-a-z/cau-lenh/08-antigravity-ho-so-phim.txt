@@ -1,0 +1,11 @@
+Mình làm một phim ngắn dọc 9:16, khoảng 40 giây, kiểu phim tĩnh vật làm từ xơ dừa, tre và giấy.
+Ý chuyện: ông Dừa già ngồi hoài một góc sân tối. Con Đóm có cái bụng lồng đèn là ánh sáng duy nhất của ông. Hết mùa, Đóm bay đi. Ông đưa tay vẫy trong bóng tối, cái đèn cảm biến bật sáng. Mùa mưa sau, Đóm về.
+Món hàng: đèn cảm biến gắn ngoài hiên, có cử động là sáng.
+Bốn luật phải giữ:
+1. Tắt tiếng vẫn hiểu chuyện.
+2. Khóa người, đồ và chỗ trước khi quay.
+3. Mỗi cảnh có một hình đầu đã duyệt.
+4. Đoạn phong cách giữ nguyên từng chữ.
+Viết file ho-so-phim.md gồm bốn phần: tóm tắt chuyện, hồ sơ nhân vật, bảng 8 cảnh, đoạn phong cách.
+Mỗi cảnh ghi: mấy giây, máy đặt đâu, ai làm gì, nghe tiếng gì.
+Bạn là người góp ý. Giữ ý chuyện của mình, đừng thêm nhân vật hay đổi kết.
